@@ -154,7 +154,7 @@ related_formalizations:
 
 classification:
   arxiv: ["math.AG", "math.CA", "math.PR"]
-  msc2020: ["14H50", "14P05", "26C10", "46L54", "94A17", "15A15", "14H05", "14H40", "68V20"]
+  msc2020: ["14H50", "14P05", "26C10", "46L54", "94A17", "15A15", "14H05", "14H40"]
 #    - "14H50"   # plane curves
 #    - "14P05"   # real algebraic sets
 #    - "26C10"   # real polynomials: location of zeros
