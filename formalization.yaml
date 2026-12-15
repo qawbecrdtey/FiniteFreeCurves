@@ -388,7 +388,8 @@ fidelity:
     residue field". Paper Remark 1.4 has no declaration; it is why the equality theorems carry
     injectivity hypotheses, and `FiniteFree.conv_X_pow` is its computation. Headline results are
     checked by Comparator, which certifies statements and axioms but not the definitions they
-    mention; those are justified against the paper in the book.
+    mention; those are justified against the paper in the book. All of those definitions are
+    made in one module, `FiniteFreeCurves/Vocabulary.lean`, which the challenge copies verbatim.
 
 review:
   status: "agent-reviewed"
@@ -399,7 +400,9 @@ review:
     `tools/check-formalization-yaml.py --lean` (CLAUDE.md). Comparator
     (`comparator.json`) checks that the sixteen headline statements in
     `comparator/Challenge.lean` are proved in `comparator/Solution.lean` with only `propext`,
-    `Classical.choice` and `Quot.sound`, and replays the proofs in the Lean kernel from a text
+    `Classical.choice` and `Quot.sound`, that the definitions they mention, which the challenge
+    restates by copying `FiniteFreeCurves/Vocabulary.lean` and importing only Mathlib, are the
+    library's own declarations, and replays the proofs in the Lean kernel from a text
     export (`lake comparator`, sandboxed by `bwrap`); `lake check` replays the whole package
     and everything it uses through the kernel and finds only those three axioms. The definitions
     those statements mention are trusted input; the book (`papers/`) justifies them against the
@@ -414,7 +417,7 @@ alignment:
     # --- the paper, Sections 2–8 ---
     - source: "Paper eqs. (1)–(2): score, Fisher information, entropy, entropy power"
       lean: ["FiniteFree.score", "FiniteFree.fisherInfo", "FiniteFree.entropy", "FiniteFree.entropyPower"]
-      module: ["FiniteFreeCurves/Score/Def.lean", "FiniteFreeCurves/Score/Information.lean"]
+      module: ["FiniteFreeCurves/Vocabulary.lean", "FiniteFreeCurves/Score/Information.lean"]
       status: "defined"
     - source: "Paper eqs. (3)–(4): the Stam and entropy-power inequalities"
       lean: ["FiniteFree.stam", "FiniteFree.entropyPower_add_le"]
@@ -422,15 +425,15 @@ alignment:
       status: "proved"
     - source: "Paper eqs. (5), (26)–(27): the Hermite polynomials, their semigroup law and score"
       lean: ["FiniteFree.heatPoly", "FiniteFree.heatPoly_conv_heatPoly", "FiniteFree.score_sortedRoots_heatPoly"]
-      module: ["FiniteFreeCurves/Score/Hermite.lean", "FiniteFreeCurves/Score/HermiteRoots.lean"]
+      module: ["FiniteFreeCurves/Vocabulary.lean", "FiniteFreeCurves/Score/Hermite.lean", "FiniteFreeCurves/Score/HermiteRoots.lean"]
       status: "proved"
     - source: "Paper eqs. (7), (28): the ternary form h_w and the curve C_w"
       lean: ["FiniteFree.curvePoly", "FiniteFree.curve"]
-      module: "FiniteFreeCurves/Curve/Form.lean"
+      module: ["FiniteFreeCurves/Vocabulary.lean", "FiniteFreeCurves/Curve/Form.lean"]
       status: "defined"
     - source: "Paper eq. (20): the coefficient formula"
       lean: ["FiniteFree.conv"]
-      module: "FiniteFreeCurves/Convolution/Def.lean"
+      module: "FiniteFreeCurves/Vocabulary.lean"
       status: "defined"
       note: "`⊞_n` is defined by the coefficient formula."
     - source: "Paper eq. (21): the variance"
@@ -439,7 +442,7 @@ alignment:
       status: "defined"
     - source: "Paper eq. (22): the root map and its Jacobian"
       lean: ["FiniteFree.rootMap", "FiniteFree.jacobian"]
-      module: "FiniteFreeCurves/Score/RootMap.lean"
+      module: "FiniteFreeCurves/Vocabulary.lean"
       status: "defined"
     - source: "Paper Lemma 2.1: the permutation formula"
       lean: ["FiniteFree.permAvg_eq_conv"]
@@ -447,7 +450,7 @@ alignment:
       status: "proved"
     - source: "Paper eqs. (24)–(25): the separately centered space and score transport"
       lean: ["FiniteFree.separatelyCentered", "FiniteFree.jacobian_score"]
-      module: "FiniteFreeCurves/Score/Transport.lean"
+      module: ["FiniteFreeCurves/Vocabulary.lean", "FiniteFreeCurves/Score/Transport.lean"]
       status: "proved"
     - source: "Paper Theorem 1.1, eq. (9): the determinantal pencil"
       lean: ["FiniteFree.exists_symm_pencil", "FiniteFree.exists_herm_pencil"]
@@ -476,7 +479,7 @@ alignment:
       status: "proved"
     - source: "Paper Theorem 1.2, eqs. (11)–(12): the split classification and the split locus"
       lean: ["FiniteFree.splitsIntoLines_curvePoly_iff", "FiniteFree.splitLocus", "FiniteFree.finrank_splitLocus"]
-      module: "FiniteFreeCurves/Curve/Split.lean"
+      module: ["FiniteFreeCurves/Vocabulary.lean", "FiniteFreeCurves/Curve/Split.lean"]
       status: "proved"
     - source: "Paper Corollary 1.3, eq. (13): the unit singular direction"
       lean: ["FiniteFree.sum_sq_jacobian_eq_iff"]

@@ -38,6 +38,9 @@ The two facts about the score that the paper uses again and again are proved her
 
 Both are sum manipulations over the off-diagonal pairs `(i, j)`, `j ≠ i`, written throughout
 as `∑ i, ∑ j ∈ univ.erase i`; the swap `(i, j) ↦ (j, i)` is `Finset.sum_comm'`.
+
+The definition of `score` is made in `FiniteFreeCurves/Vocabulary.lean`, with every other definition
+that a headline statement of `comparator/` mentions (that module says why); this file develops it.
 -/
 
 open Polynomial Finset
@@ -45,10 +48,6 @@ open Polynomial Finset
 namespace FiniteFree
 
 variable {n : ℕ}
-
-/-- The score vector `s(α)ᵢ = ∑_{j ≠ i} (αᵢ - αⱼ)⁻¹` (paper eq. (1)). -/
-noncomputable def score (α : Fin n → ℝ) : Fin n → ℝ :=
-  fun i ↦ ∑ j ∈ univ.erase i, (α i - α j)⁻¹
 
 /-- The defining sum of the score. -/
 theorem score_apply (α : Fin n → ℝ) (i : Fin n) :

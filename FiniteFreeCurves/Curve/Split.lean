@@ -36,6 +36,10 @@ the curve of a split velocity explicitly, its output lines being `x = yγᵢ + t
 The forward direction is the paper's: a splitting makes the output roots move along lines
 (`hΩ`), and either those lines are all parallel, when `variance_velocity_add` gives `c = 0`,
 or Lemma 3.4 (`exists_common_collapse`) gives a common collapse time `t₀ ≠ 0` and `c = -1/t₀`.
+
+The definition of `splitLocus` is made in `FiniteFreeCurves/Vocabulary.lean`, with every other
+definition that a headline statement of `comparator/` mentions (that module says why); this file
+develops it.
 -/
 
 open Polynomial Finset
@@ -46,11 +50,6 @@ namespace FiniteFree
 variable {n : ℕ} {α β : Fin n → ℝ}
 
 /-! ### The split locus -/
-
-/-- The split locus `L_{α,β}` of a pair of root vectors (paper eq. (12)): the span of the two
-independent translations `1 ⊕ 0`, `0 ⊕ 1` and the common dilation `α° ⊕ β°`. -/
-noncomputable def splitLocus (α β : Fin n → ℝ) : Submodule ℝ ((Fin n → ℝ) × (Fin n → ℝ)) :=
-  Submodule.span ℝ {(1, 0), (0, 1), (Fintype.balance α, Fintype.balance β)}
 
 /-- Membership in the split locus, written out as paper eq. (11). -/
 theorem mem_splitLocus_iff (u v : Fin n → ℝ) :

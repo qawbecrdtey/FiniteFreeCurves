@@ -35,9 +35,10 @@ hardened allocator, and four independent implementations of the kernel, `lean4le
 ## What it does *not* certify here
 
 * **The definitions are trusted input.** The challenge states the theorems in the project's own
-  vocabulary — `conv`, `curvePoly`, `defect`, `IsHermiteRoots`, … — so what is certified is that
-  the library's theorems have the shape claimed for them and rest only on the permitted axioms,
-  not that `defect` is the right notion. Justifying the definitions is the book's job
+  vocabulary — `conv`, `curvePoly`, `defect`, `IsHermiteRoots`, … — which it restates (see
+  below), and point 1 checks that each restated definition *is* the library's. So what is
+  certified is that the library's theorems have the shape claimed for them, about exactly these
+  definitions, and rest only on the permitted axioms, not that `defect` is the right notion. Justifying the definitions is the book's job
   (`papers/`), and its Appendix A maps each of them to the paper.
 * **Not a different Lean.** The exporter and the default kernel come from the toolchain that
   compiled the library (the exporter has to: the export format must match the compiler that
@@ -50,14 +51,72 @@ and exports inside `bwrap`, with `/` read-only, the home directories hidden, onl
 writable and no network after dependency resolution. Here both modules are files of this
 repository, so there is nothing hostile to contain, but the verdict does not depend on that.
 
+## Why the challenge copies `FiniteFreeCurves/Vocabulary.lean`
+
+The challenge must be readable, and judged, without the library: the
+[Palomar](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) registry of
+Lean proofs admits only Lean core, Mathlib, Tau Ceti and CSLib in a challenge's transitive import
+closure ("No other project-specific source may occur in the Challenge's transitive import
+closure"). So `Challenge.lean` imports only Mathlib and restates the 28 definitions its
+statements mention.
+
+Point 1 then compares each restated definition with the library's **as a term** — Lake's
+`Lake/Check/Compare.lean` asks `ConstantInfo ==` for every constant reached from the statements,
+bodies of definitions and proofs inside them included. Elaboration puts more into that term than
+the text shows, and a restatement that reads the same can elaborate differently:
+
+* **auxiliary proofs** — a proof nested in a definition (the `Nat.AtLeastTwo 2` behind the
+  numeral `2 : ℝ`, a `CharZero ℝ`, the fields of a `Submodule`) becomes a theorem
+  `<definition>._proof_N`, and Lean reuses one such theorem for every later definition of *the
+  same module* that needs the same proof (`mkAuxLemma`'s cache, per module, with no option to
+  turn it off). In the library `heatOp` owned `FiniteFree.heatOp._proof_2`; in a single challenge
+  file it reused `FiniteFree.defect._proof_1`, and `lake comparator` failed with `Const does not
+  match between challenge and target 'FiniteFree.splitLocus'`;
+* **instances** — `•` in `conv` elaborated to `Algebra.toSMul` under `import Mathlib` and to
+  `SMulZeroClass.toSMul` under the narrower imports of the library module;
+* **universe names** — a definition binding `(R : Type*)` after a section `variable {R : Type*}`
+  is in `u_2`, the same text without the section variable in `u_1`;
+* **private names** — `simp [← h]` creates `_private.<Module>.0.…._simp_N`, whose name contains
+  the module, so it differs in any other module;
+* **the statements' own instances** — each statement elaborates in its own file's environment.
+  `Matrix.IsHermitian` over `ℂ` reaches the normed ring structure of `ℂ` through
+  `CommCStarAlgebra.toNormedCommRing` in `Solution.lean` (which imports the library) but through
+  `NormedField.toNormedCommRing` in a challenge that does not import
+  `Mathlib.Analysis.CStarAlgebra.Classes`, so `heltonVinnikovHermitian` and
+  `theorem_1_1_eq_9_hermitian` did not match until it did.
+
+Hence the arrangement (as in Palomar's `anthropics/formal-math/zeta23`, whose challenge copies its
+`ChallengeDeps.lean`): every definition a headline statement mentions is made in **one** library
+module, `FiniteFreeCurves/Vocabulary.lean`, which imports only Mathlib, and `Challenge.lean`
+consists of that module's import lines, its text from `@[expose] public section` on copied
+verbatim between the lines `-- BEGIN: …` and `-- END …`, and the theorems. The same text with the
+same imports in a module of the same shape elaborates to the same terms, so every definition,
+auxiliary proof, instance and universe agrees by construction. Two rules keep it so:
+
+* **Edit a definition in `Vocabulary.lean`, then copy the module into `Challenge.lean`.**
+  `python3 tools/check-formalization-yaml.py` fails when the copy is not exact (imports and block,
+  whitespace included) or when the vocabulary imports anything but Mathlib.
+* **No proof in `Vocabulary.lean` may create a private auxiliary** (`simp [← h]` does;
+  `separatelyCentered` closes its scalar case with `rw` for that reason).
+* **The vocabulary's imports cover the statements too**: `Mathlib.LinearAlgebra.Matrix.Hermitian`
+  and `Mathlib.Analysis.CStarAlgebra.Classes` are there for the challenge's statements alone (its
+  docstring says so). A new statement that elaborates to a different instance in the challenge
+  than in the solution needs the import that provides the solution's instance, in the vocabulary.
+
+When a run fails on a `Const does not match`, `tools/comparator-mismatches.sh` lists *every*
+mismatching constant with its first differing subterm (`lake comparator` stops at the first): it
+exports both modules with `leanexport` and walks the same worklist as `compareAt`, in five to ten
+minutes.
+
 ## The files
 
 | File | |
 |---|---|
-| `Challenge.lean` | the statements, each `:= sorry`. The trusted half: this is what the repository claims |
+| `Challenge.lean` | a verbatim copy of `FiniteFreeCurves/Vocabulary.lean` (the definitions; imports Mathlib only), then the statements, each `:= sorry`. The trusted half: this is what the repository claims |
 | `Solution.lean` | the same statements, each proved by one application of the library |
 | `../comparator.json` | the config, at the repository root where `lake comparator` looks for it: the sixteen headline results; permits `propext`, `Quot.sound`, `Classical.choice` |
 | `bwrap-compat.sh` | a `bwrap` for systems without `/run/user` (see *Running*) |
+| `../tools/comparator-mismatches.sh`, `.lean` | every constant on which a run fails, not only the first |
 
 `Challenge.lean` and `Solution.lean` are Lake libraries of this package (`lakefile.toml`), but
 deliberately **not** in `defaultTargets`: `Challenge.lean` is `sorry` throughout by design, and a
@@ -90,9 +149,9 @@ lake comparator              # the sixteen headline results
 lake comparator --paranoid   # and five more checkers
 ```
 
-from the repository root, where Lake finds `comparator.json`; about five minutes, and fifteen
-with `--paranoid`, under which all six checkers accept the closure of the sixteen proofs (91 242
-declarations). A run builds `Challenge` and `Solution` in the sandbox, exports each, compares,
+from the repository root, where Lake finds `comparator.json`; about six minutes, and twenty
+with `--paranoid`, under which all six checkers accept the closure of the sixteen proofs (91 297
+declarations, as `lean4lean` counts them). A run builds `Challenge` and `Solution` in the sandbox, exports each, compares,
 audits the axioms and replays the closure through the kernel(s); `Your solution is okay!` and
 exit status 0 mean all three checks passed. Exit status 1 is a rejection (statement mismatch,
 forbidden axiom, kernel rejection, failed build) **or a failure inside the run**, `bwrap`

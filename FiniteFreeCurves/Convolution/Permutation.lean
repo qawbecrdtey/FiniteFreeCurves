@@ -2,7 +2,6 @@ module
 
 public import FiniteFreeCurves.Polynomial.RootVector
 public import FiniteFreeCurves.Convolution.Derivative
-public import Mathlib.GroupTheory.Perm.Fin
 
 @[expose] public section
 

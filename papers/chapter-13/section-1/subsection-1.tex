@@ -29,8 +29,8 @@ $h^{(\tau)}$ and their rearrangements, and $h^{(\tau)}=\sqrt\tau\,h$ itself is o
 $m=0$ (\decl{isHermiteRoots_sortedRoots_heatPoly}). In the
 library:
 
-\begin{leanexcerpt}{FiniteFreeCurves/Equality/Hermite.lean}
-def IsHermiteRoots (α : Fin n → ℝ) (τ : ℝ) : Prop :=
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+def IsHermiteRoots {n : ℕ} (α : Fin n → ℝ) (τ : ℝ) : Prop :=
   ∃ m : ℝ, rootPoly α = taylor m (heatPoly n τ)
 \end{leanexcerpt}
 

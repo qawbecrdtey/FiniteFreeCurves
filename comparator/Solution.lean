@@ -1,7 +1,6 @@
 module
 
-import FiniteFreeCurves
-import HeltonVinnikov
+public import FiniteFreeCurves
 
 /-!
 # The comparator solution: the paper's headline results, proved
@@ -15,6 +14,8 @@ Comparator, which trusts neither this file nor the library that produced it, can
 statements against the challenge, walk the whole proof term closure for axioms, and replay it
 through the Lean kernel from a text export.
 -/
+
+@[expose] public section
 
 namespace Comparator
 

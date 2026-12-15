@@ -38,14 +38,15 @@ On polynomials of degree at most $2n+1$ it agrees with the full exponential seri
 omitted terms have $2k\ge2n+2$.
 \end{definition}
 
-\begin{leanexcerpt}{FiniteFreeCurves/Score/Hermite.lean}
-noncomputable def heatOp (n : ℕ) (σ : K) : K[X] →ₗ[K] K[X] :=
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+noncomputable def heatOp {K : Type*} [Field K] (n : ℕ) (σ : K) : K[X] →ₗ[K] K[X] :=
   ∑ k ∈ range (n + 1), ((-σ / 2) ^ k / k.factorial) • (derivative ^ (2 * k))
 \end{leanexcerpt}
 Here \lean{K[X] →ₗ[K] K[X]} is the type of $K$-linear maps from $K[x]$ to itself, and
 \lean{derivative ^ (2 * k)} is the $2k$-th power of the linear map \lean{derivative} under
-composition, that is, $\partial^{2k}$; the file's section variables are
-\lean{{K : Type*} [Field K] [CharZero K]}. Its value on a polynomial is the corresponding sum of
+composition, that is, $\partial^{2k}$; the definition allows any field \lean{K}, and the
+theorems about the operator assume characteristic zero (\lean{[CharZero K]}) where they need it.
+Its value on a polynomial is the corresponding sum of
 iterated derivatives \lean{derivative^[2 * k] p} (\decl{heatOp_apply}). The notation
 $e^{-(\sigma/2)\partial^2}$ does not show the index $n$: the book applies the operator only to
 polynomials on which the index does not matter, as we now explain, and in the few arguments that

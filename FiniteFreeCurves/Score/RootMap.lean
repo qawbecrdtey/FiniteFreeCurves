@@ -47,6 +47,10 @@ coordinates of an input (`rootMap_comp_perm_left`, `jacobian_comp_perm_left`). T
 identities are the chain rule along the corresponding linear isomorphisms of `ℝⁿ ⊕ ℝⁿ`; they let
 statements proved for increasingly ordered inputs (as the heat flow of `Score/Transport.lean`
 produces them) be transported to merely injective inputs.
+
+The definitions of `rootMap` and `jacobian` are made in `FiniteFreeCurves/Vocabulary.lean`, with
+every other definition that a headline statement of `comparator/` mentions (that module says why);
+this file develops them.
 -/
 
 open Polynomial Filter Topology
@@ -57,10 +61,6 @@ namespace FiniteFree
 variable {n : ℕ}
 
 /-! ### The root map -/
-
-/-- The ordered root map `Ω(α, β) = roots↑(P_α ⊞[n] P_β)` (paper eq. (22)). -/
-noncomputable def rootMap (α β : Fin n → ℝ) : Fin n → ℝ :=
-  sortedRoots n (rootPoly α ⊞[n] rootPoly β)
 
 /-- Walsh's theorem in root-map form: `P_{Ω(α,β)} = P_α ⊞[n] P_β`. -/
 theorem rootPoly_rootMap (α β : Fin n → ℝ) :
@@ -195,13 +195,6 @@ theorem injective_rootMap_of_injective_left {α : Fin n → ℝ} (hα : Function
   (strictMono_rootMap (simpleRooted_conv_of_injective_left hα β)).injective
 
 /-! ### The Jacobian -/
-
-/-- The Jacobian `J = DΩ(α, β)` of the root map (paper eq. (22)), as the Fréchet derivative of
-`(α, β) ↦ Ω(α, β)`. Total: it is `0` where `Ω` is not differentiable, and `hasFDerivAt_rootMap`
-says it is the true derivative when the output is simple-rooted. -/
-noncomputable def jacobian (α β : Fin n → ℝ) :
-    ((Fin n → ℝ) × (Fin n → ℝ)) →L[ℝ] (Fin n → ℝ) :=
-  fderiv ℝ (fun w : (Fin n → ℝ) × (Fin n → ℝ) ↦ rootMap w.1 w.2) (α, β)
 
 /-- Near a pair with simple-rooted output, the output stays simple-rooted. -/
 theorem eventually_simpleRooted_conv {α β : Fin n → ℝ}

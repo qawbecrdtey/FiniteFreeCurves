@@ -23,10 +23,13 @@ In Lean a direction $u\oplus v$ is the pair \lean{(u, v)}, an element of
 \lean{(Fin n → ℝ) × (Fin n → ℝ)}; the centered vector $\cen\alpha$ is
 \lean{Fintype.balance α}, and the constant vector $\one$ is written \lean{1}.
 
-\begin{leanexcerpt}{FiniteFreeCurves/Curve/Split.lean}
-noncomputable def splitLocus (α β : Fin n → ℝ) : Submodule ℝ ((Fin n → ℝ) × (Fin n → ℝ)) :=
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+noncomputable def splitLocus {n : ℕ} (α β : Fin n → ℝ) : Submodule ℝ ((Fin n → ℝ) × (Fin n → ℝ)) :=
   Submodule.span ℝ {(1, 0), (0, 1), (Fintype.balance α, Fintype.balance β)}
--- ⋯
+\end{leanexcerpt}
+\noindent The module of the split classification, \file{FiniteFreeCurves/Curve/Split.lean},
+spells out membership in the span:
+\begin{leanexcerpt}{FiniteFreeCurves/Curve/Split.lean}
 theorem mem_splitLocus_iff (u v : Fin n → ℝ) :
     (u, v) ∈ splitLocus α β ↔
       ∃ a b c : ℝ, u = a • 1 + c • Fintype.balance α ∧ v = b • 1 + c • Fintype.balance β := by

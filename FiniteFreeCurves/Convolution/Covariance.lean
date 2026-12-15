@@ -4,8 +4,6 @@ public import FiniteFreeCurves.Convolution.Def
 public import FiniteFreeCurves.Polynomial.Affine
 public import ToMathlib.Algebra.Polynomial.Taylor
 
-import Mathlib.Tactic.FieldSimp
-
 @[expose] public section
 
 /-!

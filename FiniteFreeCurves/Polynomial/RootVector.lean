@@ -4,8 +4,6 @@ public import FiniteFreeCurves.Polynomial.RealRooted
 public import Mathlib.Data.List.GetD
 public import Mathlib.Data.Fin.Tuple.Sort
 
-import Mathlib.Tactic.LinearCombination
-
 @[expose] public section
 
 /-!
@@ -28,6 +26,10 @@ elementary symmetric functions, which is the form the moment identities of
 
 Root vectors are plain functions `Fin n → ℝ`, not elements of `EuclideanSpace`; the paper's
 norms are written as explicit sums of squares wherever they occur.
+
+The definitions of `rootPoly` and `sortedRoots` are made in `FiniteFreeCurves/Vocabulary.lean`, with
+every other definition that a headline statement of `comparator/` mentions (that module says why);
+this file develops them.
 -/
 
 open Polynomial
@@ -41,9 +43,6 @@ variable {n : ℕ}
 section CommRing
 
 variable {R : Type*} [CommRing R]
-
-/-- `P_α = ∏ᵢ (X - αᵢ)`, the monic polynomial with root vector `α` (paper §2). -/
-noncomputable def rootPoly (α : Fin n → R) : R[X] := ∏ i, (X - C (α i))
 
 /-- `P_α` is monic. -/
 theorem rootPoly_monic (α : Fin n → R) : (rootPoly α).Monic :=
@@ -228,11 +227,6 @@ theorem rootPoly_eq_of_injective_isRoot {p : ℝ[X]} (hm : p.Monic) (hn : p.natD
   rw [hm.leadingCoeff, map_one, one_mul]
 
 /-! ### Sorted roots -/
-
-/-- The increasingly ordered roots of `p`, as a vector of length `n`: the `i`-th entry of the
-sorted list of roots, with default `0` if there are fewer than `n` roots. -/
-noncomputable def sortedRoots (n : ℕ) (p : ℝ[X]) : Fin n → ℝ :=
-  ((p.roots.sort (· ≤ ·)).getD · 0)
 
 /-- The sorted root vector does not depend on the declared length, only on the index: both
 sides are the same entry of the same sorted list. This is what lets the roots of polynomials of

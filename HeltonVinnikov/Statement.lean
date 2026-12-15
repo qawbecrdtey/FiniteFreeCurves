@@ -22,7 +22,9 @@ The conclusion is spelled with `Represents A B h`, not with its definition `∀ 
 (y • A + t • B).charpoly = h y t`: that predicate is what the curve chapters state their side of
 the interface in, so writing it out here would be the second copy of the statement that the
 project's subproject rule forbids, and a later change to its shape would silently stop matching.
-`Represents` therefore lives in `Curve/TernaryForm.lean`, the lowest layer both sides need.
+`Represents` is therefore made in `FiniteFreeCurves/Vocabulary.lean`, with every definition the
+headline statements mention, and developed in `Curve/TernaryForm.lean`, the lowest layer both
+sides need.
 
 The form is a family `h : ℝ → ℝ → ℝ[X]` (book, ch. 10). Nothing is claimed about uniqueness of
 `(A, B)`, no smoothness of the curve `V(h)` is assumed (the split forms of Theorem 1.1 are

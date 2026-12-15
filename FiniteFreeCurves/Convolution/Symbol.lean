@@ -4,8 +4,6 @@ public import FiniteFreeCurves.Convolution.Derivative
 public import ToMathlib.Algebra.Polynomial.Coeff
 
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 

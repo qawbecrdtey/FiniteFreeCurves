@@ -53,10 +53,14 @@ When $U$ is an orthonormal eigenbasis of $A$, this is the paper's $\norm{\off_A(
 squared Frobenius norm of the off-diagonal part of $B$ written in an eigenbasis of $A$.
 \end{definition}
 
-\begin{leanexcerpt}{FiniteFreeCurves/Curve/Pencil.lean}
-noncomputable def offDiagEnergy (U B : Matrix (Fin n) (Fin n) 𝕜) : ℝ :=
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+noncomputable def offDiagEnergy
+    {n : ℕ} {𝕜 : Type*} [RCLike 𝕜] (U B : Matrix (Fin n) (Fin n) 𝕜) : ℝ :=
   ∑ i, ∑ j ∈ univ.erase i, ‖(Uᴴ * B * U) i j‖ ^ 2
--- ⋯
+\end{leanexcerpt}
+Its two basic properties are proved with the spectral theory of pencils, in
+\file{FiniteFreeCurves/Curve/Pencil.lean}:
+\begin{leanexcerpt}{FiniteFreeCurves/Curve/Pencil.lean}
 theorem sum_sq_eq_diag_add_offDiagEnergy (U B : Matrix (Fin n) (Fin n) 𝕜) :
     ∑ i, ∑ j, ‖(Uᴴ * B * U) i j‖ ^ 2
       = ∑ i, ‖(Uᴴ * B * U) i i‖ ^ 2 + offDiagEnergy U B := by

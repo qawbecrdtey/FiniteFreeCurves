@@ -16,7 +16,7 @@ functions of the polynomial $P_\alpha$, not of the order in which its roots are 
     vector of the log-gas. Its coordinates add up to $0$ (\decl{sum_score}), and for simple
     $\alpha$ its moment is $\ip{\alpha}{s(\alpha)}=\ip{\cen\alpha}{s(\alpha)}=\binom n2$
     (\decl{inner_score_self}, \decl{inner_balance_score}), so it is nonzero for $n\ge2$
-    (\decl{score_ne_zero}); all in \file{FiniteFreeCurves/Score/Def.lean}.
+    (\decl{score_ne_zero}); the theorems are in \file{FiniteFreeCurves/Score/Def.lean}.
   \item At a simple root vector, $s(\alpha)_i=P_\alpha''(\alpha_i)/2P_\alpha'(\alpha_i)$
     (\decl{score_eq_derivative_ratio}).
   \item The Fisher information $\Fisher=\frac4{n(n-1)^2}\norm{s}^2$ (\decl{fisherInfo}), its
@@ -24,7 +24,8 @@ functions of the polynomial $P_\alpha$, not of the order in which its roots are 
     $D=\prod_{i\ne j}\abs{\alpha_i-\alpha_j}$ (\decl{gapDisc}), the entropy
     $\Ent=\log D/(n(n-1))$ (\decl{entropy}, \decl{entropy_eq_log_gapDisc}) and the entropy power
     $\Npow=D^{2/(n(n-1))}$ (\decl{entropyPower}), which equals $e^{2\Ent}$ at simple vectors and
-    $0$ at the others with no case split; all in \file{FiniteFreeCurves/Score/Information.lean}.
+    $0$ at the others with no case split; the theorems, and the definition of the entropy, are in
+    \file{FiniteFreeCurves/Score/Information.lean}.
   \item The Fisher information and the entropy power are positive at simple vectors of degree
     $n\ge2$; in degree $n\le1$ the conventions give $\Fisher=1/\Fisher=\Ent=0$ and $\Npow=1$.
   \item Under $\alpha\mapsto\alpha+a\one$ everything is invariant; under $\alpha\mapsto c\alpha$

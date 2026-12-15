@@ -46,6 +46,10 @@ use for a `β` with repeated coordinates.
 
 **The separately centered space** `𝒱 = {u ⊕ v : ∑ u = 0, ∑ v = 0}` (paper eq. (24)) is the
 submodule `separatelyCentered n`; score vectors lie in it because `∑ᵢ s(α)ᵢ = 0` (`sum_score`).
+
+The definition of `separatelyCentered` is made in `FiniteFreeCurves/Vocabulary.lean`, with every
+other definition that a headline statement of `comparator/` mentions (that module says why); this
+file develops it.
 -/
 
 open Polynomial Finset Filter Topology
@@ -212,17 +216,6 @@ theorem hasDerivAt_heatFlow_of_simpleRooted {r : Fin n → ℝ} {σ : ℝ}
   exact key.congr_of_eventuallyEq (Eventually.of_forall (congrFun heq))
 
 /-! ### The separately centered space -/
-
-/-- The separately centered tangent space `𝒱 = {u ⊕ v : ∑ u = 0, ∑ v = 0}` (paper eq. (24)). -/
-def separatelyCentered (n : ℕ) : Submodule ℝ ((Fin n → ℝ) × (Fin n → ℝ)) where
-  carrier := {w | ∑ i, w.1 i = 0 ∧ ∑ i, w.2 i = 0}
-  add_mem' := by
-    rintro ⟨u, v⟩ ⟨u', v'⟩ ⟨hu, hv⟩ ⟨hu', hv'⟩
-    simp [Finset.sum_add_distrib, hu, hv, hu', hv']
-  zero_mem' := by simp
-  smul_mem' := by
-    rintro c ⟨u, v⟩ ⟨hu, hv⟩
-    simp [← Finset.mul_sum, hu, hv]
 
 /-- Membership in `𝒱`. -/
 theorem mem_separatelyCentered {w : (Fin n → ℝ) × (Fin n → ℝ)} :

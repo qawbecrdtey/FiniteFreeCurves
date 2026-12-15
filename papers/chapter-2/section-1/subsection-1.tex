@@ -33,31 +33,30 @@ proposition: in the library such variables are conventionally called \lean{h}, \
 \lean{hα}, \lean{hn}, and the name usually says which object the hypothesis is about.
 
 \paragraph{Definitions.}
-A definition gives a name to a term. Here is the definition of $P_\alpha=\prod_i(x-\alpha_i)$,
-together with the two lines, higher up in its file, that declare the variables it uses:
-\begin{leanexcerpt}{FiniteFreeCurves/Polynomial/RootVector.lean}
-variable {n : ℕ}
--- ⋯
-variable {R : Type*} [CommRing R]
-
+A definition gives a name to a term. Here is the definition of $P_\alpha=\prod_i(x-\alpha_i)$:
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
 /-- `P_α = ∏ᵢ (X - αᵢ)`, the monic polynomial with root vector `α` (paper §2). -/
-noncomputable def rootPoly (α : Fin n → R) : R[X] := ∏ i, (X - C (α i))
+noncomputable def rootPoly {n : ℕ} {R : Type*} [CommRing R] (α : Fin n → R) : R[X] :=
+  ∏ i, (X - C (α i))
 \end{leanexcerpt}
 The text between \lean{/--} and \lean{-/} is a \term{docstring}, a comment attached to the
 declaration (a comment that is not attached starts with \lean{--}). Then comes the keyword
-\lean{def}, the name, the arguments in parentheses, a colon, the type of the result, and after
-\lean{:=} the value: for a vector \lean{α : Fin n → R} with entries in a commutative ring
+\lean{def}, the name, the arguments, a colon, the type of the result, and after
+\lean{:=} the value: for a length \lean{n}, a commutative ring \lean{R} (the argument
+\lean{R : Type*} says that \lean{R} is a type) and a vector \lean{α : Fin n → R} with entries in
 \lean{R}, the polynomial \lean{rootPoly α} of type \lean{R[X]} is the product over all indices
 \lean{i} of \lean{X - C (α i)}, where \lean{X} is the variable and \lean{C a} the constant
 polynomial with value $a$ (\cref{ssec:lean-polys}). The word \lean{noncomputable} says that Lean
 cannot turn the definition into an executable program --- Mathlib's polynomials, like its real
 numbers, are not implemented for computation --- and has no mathematical content; the reader can
 ignore it. The
-\lean{variable} lines are explained in \cref{ssec:lean-names}.
+arguments in braces and in square brackets are the ones Lean supplies by itself when the
+definition is used, so that one writes \lean{rootPoly α}; \cref{ssec:lean-theorems} explains the
+three kinds of bracket.
 
 A property of an object is a function to \lean{Prop}. The library's notion of a real-rooted
 polynomial is
-\begin{leanexcerpt}{FiniteFreeCurves/Polynomial/RealRooted.lean}
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
 /-- A real polynomial is real-rooted when it splits over `ℝ`. -/
 abbrev RealRooted (p : ℝ[X]) : Prop := p.Splits
 \end{leanexcerpt}
@@ -68,7 +67,7 @@ linear factors''), and every theorem about \decl{Polynomial.Splits} applies to i
 
 A property made of several conditions is often written as a \lean{structure}, whose
 \term{fields} are the conditions:
-\begin{leanexcerpt}{FiniteFreeCurves/Polynomial/RealRooted.lean}
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
 /-- Real-rooted with pairwise distinct roots. -/
 structure SimpleRooted (p : ℝ[X]) : Prop where
   /-- A simple-rooted polynomial is real-rooted. -/

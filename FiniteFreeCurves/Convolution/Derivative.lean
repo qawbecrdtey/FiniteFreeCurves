@@ -4,8 +4,6 @@ public import FiniteFreeCurves.Convolution.Def
 public import ToMathlib.Algebra.Polynomial.Derivative
 public import ToMathlib.Algebra.Polynomial.RingDivision
 
-import Mathlib.Tactic.FieldSimp
-
 @[expose] public section
 
 /-!

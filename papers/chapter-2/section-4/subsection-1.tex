@@ -21,7 +21,7 @@ Directory & Modules & Content \\
 Directory & Modules & Content \\
 \midrule
 \endhead
-\file{FiniteFreeCurves/} & 59 & the paper, Sections 2--8 and Appendices A--B, in the namespace
+\file{FiniteFreeCurves/} & 60 & the paper, Sections 2--8 and Appendices A--B, in the namespace
   \lean{FiniteFree}; Parts II--VI of this book \\
 \file{Walsh/} & 4 & Walsh's theorem, \cref{ch:walsh} \\
 \file{Fujie/} & 7 & Fujie's atom theorem, \cref{ch:fujie} \\
@@ -57,13 +57,28 @@ A module is named after its path: the file \file{FiniteFreeCurves/Score/RootMap.
 that use it. The import relation is acyclic and follows the order of the book: the convolution
 modules import the polynomial modules, the curve modules import the root map, and so on.
 
+\paragraph{The vocabulary module.}
+One module stands outside these directories, at the bottom of the import graph:
+\file{FiniteFreeCurves/Vocabulary.lean}. It makes the twenty-eight definitions that the sixteen
+headline theorems of \cref{ssec:lean-comparator} mention, from \decl{RealRooted} and
+\decl{rootPoly} through $\ffc$, the score and the root map to \decl{defect} and
+\decl{collisionLocus}, and nothing else. Each of them is developed in the module of its subject,
+which imports the vocabulary: \file{FiniteFreeCurves/Convolution/Def.lean} proves the algebra of
+$\ffc$, \file{FiniteFreeCurves/Score/RootMap.lean} the smoothness of the root map, and so on, and
+the chapters of this book present each definition with its subject. Keeping the definitions
+together is the one exception to ``one concept to a file'', and its reason is technical: the
+Comparator check restates these definitions in a file that may import nothing but Mathlib, and
+accepts the restatement only if it is the library's definition term for term, which only the same
+text in the same surroundings guarantees (\cref{ssec:lean-comparator}). The module imports only
+Mathlib, seven modules of it, two of them for the statements of the challenge rather than for
+the definitions, because the challenge must import exactly what the vocabulary imports.
+
 \paragraph{The header of a file.}
 Every file starts with a header of the following form, before the declarations:
 \begin{leanexcerpt}{FiniteFreeCurves/Polynomial/RealRooted.lean}
 module
 
-public import Mathlib.Algebra.Polynomial.Splits
-public import Mathlib.Basic.Real.Basic
+public import FiniteFreeCurves.Vocabulary
 public import ToMathlib.Algebra.Polynomial.Roots
 
 @[expose] public section

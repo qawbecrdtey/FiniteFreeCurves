@@ -14,10 +14,10 @@ $A^{\mathsf T}=A$ and $A^{\mathsf H}=A$. An orthogonal matrix is written by its 
 \lean{Uᵀ * U = 1}.
 
 These are all the ingredients of the determinantal representations of \cref{ch:curve}:
-\begin{leanexcerpt}{FiniteFreeCurves/Curve/TernaryForm.lean}
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
 /-- `(A, B)` represents the family `h` when `h y t = det (X I - y A - t B)` for all `y`, `t`
 (paper eq. (9), "`h_w = det (xI - yA_w - tB_w)`"). -/
-def Represents (A B : Matrix (Fin n) (Fin n) ℝ) (h : ℝ → ℝ → ℝ[X]) : Prop :=
+def Represents {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℝ) (h : ℝ → ℝ → ℝ[X]) : Prop :=
   ∀ y t, (y • A + t • B).charpoly = h y t
 \end{leanexcerpt}
 Since \lean{(y • A + t • B).charpoly} is $\det(xI-yA-tB)$, the proposition
@@ -32,13 +32,13 @@ A linear subspace of a real vector space \lean{V} has type \lean{Submodule ℝ V
 \lean{S} is \lean{Module.finrank ℝ S}. The split locus
 $\Lsplit=\operatorname{span}\{\one\oplus0,\,0\oplus\one,\,\cen\alpha\oplus\cen\beta\}$ of
 \cref{def:split-locus} is defined literally as a span:
-\begin{leanexcerpt}{FiniteFreeCurves/Curve/Split.lean}
-noncomputable def splitLocus (α β : Fin n → ℝ) : Submodule ℝ ((Fin n → ℝ) × (Fin n → ℝ)) :=
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+noncomputable def splitLocus {n : ℕ} (α β : Fin n → ℝ) : Submodule ℝ ((Fin n → ℝ) × (Fin n → ℝ)) :=
   Submodule.span ℝ {(1, 0), (0, 1), (Fintype.balance α, Fintype.balance β)}
 \end{leanexcerpt}
 A subspace can also be defined by its elements, and then the definition carries, besides the
 set, three proofs that it contains $0$ and is closed under addition and scalar multiplication:
-\begin{leanexcerpt}{FiniteFreeCurves/Score/Transport.lean}
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
 /-- The separately centered tangent space `𝒱 = {u ⊕ v : ∑ u = 0, ∑ v = 0}` (paper eq. (24)). -/
 def separatelyCentered (n : ℕ) : Submodule ℝ ((Fin n → ℝ) × (Fin n → ℝ)) where
   carrier := {w | ∑ i, w.1 i = 0 ∧ ∑ i, w.2 i = 0}

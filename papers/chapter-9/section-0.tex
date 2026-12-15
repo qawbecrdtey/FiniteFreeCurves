@@ -58,10 +58,13 @@ operator, the fact that $p\ffc H_{n,\sigma}=e^{-(\sigma/2)\partial^2}p$
 (\cref{thm:hermite-flow-velocity}).
 
 \paragraph{Where it lives.}
-The root map, its smoothness, the Jacobian and the identities of \cref{sec:rootmap-jacobian} are
-in \file{FiniteFreeCurves/Score/RootMap.lean}; the separately centered space and score transport
-are the second half of \file{FiniteFreeCurves/Score/Transport.lean}, whose first half is the heat
-flow of \cref{ch:hermite}.
+The definitions of the root map, its Jacobian and the separately centered space belong to the
+vocabulary of the headline statements, \file{FiniteFreeCurves/Vocabulary.lean}
+(\cref{sec:lean-layout}). The root map, its smoothness, the Jacobian and the identities of
+\cref{sec:rootmap-jacobian} are developed in \file{FiniteFreeCurves/Score/RootMap.lean}; the
+separately centered space and score transport are the second half of
+\file{FiniteFreeCurves/Score/Transport.lean}, whose first half is the heat flow of
+\cref{ch:hermite}.
 
 \paragraph{Standing notation.}
 Throughout, $n\ge0$ is the degree, $\alpha,\beta\in\R^n$ are root vectors (in Lean,

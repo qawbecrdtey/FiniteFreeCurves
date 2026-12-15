@@ -13,8 +13,8 @@ The \term{matrix defect} of the direction $w$ at $(\alpha,\beta)$ is
 \]
 \end{definition}
 
-\begin{leanexcerpt}{FiniteFreeCurves/Curve/Defect.lean}
-noncomputable def defect (α β u v : Fin n → ℝ) : ℝ :=
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+noncomputable def defect {n : ℕ} (α β u v : Fin n → ℝ) : ℝ :=
   ∑ i, u i ^ 2 + ∑ i, v i ^ 2 - ∑ i, jacobian α β (u, v) i ^ 2 +
     2 * n * (𝔼 i, u i) * (𝔼 i, v i)
 \end{leanexcerpt}

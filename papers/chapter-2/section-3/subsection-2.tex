@@ -40,22 +40,22 @@ and $\Ent=-\infty$, so that $1/\Fisher=0$ and $\Npow=e^{2\Ent}=0$ there
 therefore defines $\Fisher$ and $\Ent$ by their formulas for every $\alpha$, meaningful only
 for simple $\alpha$, and gives the two quantities that the paper extends, the reciprocal Fisher
 information and the entropy power, definitions whose values at repeated entries are the paper's:
-\begin{leanexcerpt}{FiniteFreeCurves/Score/Information.lean}
-noncomputable def fisherInfo (α : Fin n → ℝ) : ℝ :=
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+noncomputable def fisherInfo {n : ℕ} (α : Fin n → ℝ) : ℝ :=
   4 / (n * ((n : ℝ) - 1) ^ 2) * ∑ i, score α i ^ 2
 
 open Classical in
 /-- Reciprocal Fisher information `1 / Φₙ`, extended by `0` to repeated roots. -/
-noncomputable def invFisher (α : Fin n → ℝ) : ℝ :=
+noncomputable def invFisher {n : ℕ} (α : Fin n → ℝ) : ℝ :=
   if Function.Injective α then (fisherInfo α)⁻¹ else 0
 
 /-- The product of the root gaps `∏_{i ≠ j} |αᵢ - αⱼ| = ∏_{i<j} (αᵢ - αⱼ)²`, the discriminant
 of `P_α`. -/
-noncomputable def gapDisc (α : Fin n → ℝ) : ℝ :=
+noncomputable def gapDisc {n : ℕ} (α : Fin n → ℝ) : ℝ :=
   ∏ i, ∏ j ∈ univ.erase i, |α i - α j|
--- ⋯
+
 /-- Entropy power `𝒩ₙ(P_α) = exp (2 χₙ(P_α))`, extended by `0` to repeated roots. -/
-noncomputable def entropyPower (α : Fin n → ℝ) : ℝ :=
+noncomputable def entropyPower {n : ℕ} (α : Fin n → ℝ) : ℝ :=
   gapDisc α ^ (2 / (n * ((n : ℝ) - 1)))
 \end{leanexcerpt}
 The reciprocal Fisher information is defined by cases: $1/\Fisher(\alpha)$ if the entries of

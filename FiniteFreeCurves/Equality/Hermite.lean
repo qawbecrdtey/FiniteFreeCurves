@@ -45,6 +45,10 @@ real roots and the predicate is simply false in degree `n ≥ 2`. Rather than as
 the statements below assume that `α` is simple — which is what the paper assumes anyway — and
 derive `0 < τ` from it (`IsHermiteRoots.pos`). The statements that do carry `0 ≤ τ` or `0 < τ`
 are the ones mentioning the root vector of `H_{n,τ}` itself, which is meaningless otherwise.
+
+The definition of `IsHermiteRoots` is made in `FiniteFreeCurves/Vocabulary.lean`, with every other
+definition that a headline statement of `comparator/` mentions (that module says why); this file
+develops it.
 -/
 
 open Polynomial Finset Real
@@ -53,10 +57,6 @@ open scoped BigOperators
 namespace FiniteFree
 
 variable {n : ℕ} {α β : Fin n → ℝ} {τ σ : ℝ}
-
-/-- `α` is, up to translation, the root vector of the Hermite polynomial `H_{n,τ}`. -/
-def IsHermiteRoots (α : Fin n → ℝ) (τ : ℝ) : Prop :=
-  ∃ m : ℝ, rootPoly α = taylor m (heatPoly n τ)
 
 /-! ### The explicit form -/
 

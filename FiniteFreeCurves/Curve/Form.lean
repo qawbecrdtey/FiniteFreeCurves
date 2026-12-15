@@ -39,6 +39,10 @@ makes the condition independent of the representative (`mem_curve_mk`), and `[1 
 not on the curve because `h_w(1, 0, 0) = 1` (`mk_pi_single_zero_notMem_curve`). No other module
 uses the set: every theorem downstream, the real geometry of `Geometry/` included, is a statement
 about the family `curvePoly` at real parameters `(y, t)`.
+
+The definition of `curvePoly` is made in `FiniteFreeCurves/Vocabulary.lean`, with every other
+definition that a headline statement of `comparator/` mentions (that module says why); this file
+develops it.
 -/
 
 open Polynomial Finset
@@ -94,11 +98,6 @@ theorem SplitsIntoLines.hyperbolicFamily {h : ℝ → ℝ → ℝ[X]} (hh : Spli
   exact ⟨fun y t ↦ (hγz y t) ▸ rootPoly_monic _, fun y t ↦ (hγz y t) ▸ realRooted_rootPoly _⟩
 
 /-! ### The curve polynomial -/
-
-/-- `h_w(·, y, t) = 𝓕ₙ(·, yα + tu, yβ + tv)`, as a polynomial in `x` (paper eq. (28)): the
-finite free convolution of the root polynomials of the moving inputs `yα + tu` and `yβ + tv`. -/
-noncomputable def curvePoly (α β u v : Fin n → ℝ) (y t : ℝ) : ℝ[X] :=
-  rootPoly (y • α + t • u) ⊞[n] rootPoly (y • β + t • v)
 
 variable (α β u v : Fin n → ℝ) (y t : ℝ)
 

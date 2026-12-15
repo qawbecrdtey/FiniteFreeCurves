@@ -56,18 +56,20 @@ convolution (\cref{def:conv}), defined by the coefficient formula
   [x^{n-i}]\,p\;[x^{n-j}]\,q ,\qquad 0\le k\le n,
 \]
 for polynomials over any field $K$:
-\begin{leanexcerpt}{FiniteFreeCurves/Convolution/Def.lean}
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
 /-- Finite free additive convolution of degree `n`, by the coefficient formula (paper eq. (20)). -/
-noncomputable def conv (n : ℕ) (p q : K[X]) : K[X] :=
+noncomputable def conv {K : Type*} [Field K] (n : ℕ) (p q : K[X]) : K[X] :=
   ∑ k ∈ range (n + 1), ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal k,
     (convWeight K n ij.1 ij.2 * p.coeff (n - ij.1) * q.coeff (n - ij.2)) • X ^ (n - k)
-
-@[inherit_doc] scoped notation:70 p:71 " ⊞[" n "] " q:71 => conv n p q
 \end{leanexcerpt}
-Here \lean{K} is a field, declared by a \lean{variable} line of the file, \lean{range (n + 1)}
+Here \lean{K} is any field (the binders \lean{{K : Type*} [Field K]}), \lean{range (n + 1)}
 is the finite set $\{0,1,\dots,n\}$, and \lean{Finset.HasAntidiagonal.antidiagonal k} is the set
 of pairs \lean{ij = (i, j)} of natural numbers with $i+j=k$. The summand is the monomial of degree
 $n-k$ whose coefficient is the weight \lean{convWeight K n i j}, the quotient of factorials in the
 formula (defined just above in the file, with \lean{m.factorial} for $m!$), times
-$[x^{n-i}]p\cdot[x^{n-j}]q$. The last line introduces the notation \lean{p ⊞[n] q}
-(\cref{ssec:lean-names}).
+$[x^{n-i}]p\cdot[x^{n-j}]q$. The file that develops the convolution,
+\file{FiniteFreeCurves/Convolution/Def.lean}, introduces the notation \lean{p ⊞[n] q} for it
+(\cref{ssec:lean-names}):
+\begin{leanexcerpt}{FiniteFreeCurves/Convolution/Def.lean}
+@[inherit_doc] scoped notation:70 p:71 " ⊞[" n "] " q:71 => conv n p q
+\end{leanexcerpt}

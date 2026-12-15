@@ -9,11 +9,12 @@ $\alpha$ is
 For $n=0$ the product is empty and $P_\alpha=1$.
 \end{definition}
 
-\begin{leanexcerpt}{FiniteFreeCurves/Polynomial/RootVector.lean}
-noncomputable def rootPoly (α : Fin n → R) : R[X] := ∏ i, (X - C (α i))
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+noncomputable def rootPoly {n : ℕ} {R : Type*} [CommRing R] (α : Fin n → R) : R[X] :=
+  ∏ i, (X - C (α i))
 \end{leanexcerpt}
 
-Here \lean{n : ℕ} and a commutative ring \lean{R} are variables of the file, \lean{X} is the
+Here the length \lean{n : ℕ} and the commutative ring \lean{R} are implicit arguments, \lean{X} is the
 variable of \lean{R[X]} and \lean{C (α i)} the constant polynomial $\alpha_i$. The paper
 introduces $P_\alpha$ for real vectors \paper{Section~2}; the library defines it over any
 commutative ring because it is needed over other rings as well. The finite free convolution of

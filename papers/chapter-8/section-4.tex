@@ -21,8 +21,9 @@ explains how.
     (\decl{heatOp}) is the exponential series, truncated at an index $n$ that does not matter on
     polynomials of degree $\le2n+1$. It commutes with $\partial$, preserves degree and leading
     coefficient, and satisfies
-    $[e^{-(\sigma/2)\partial^2},x]=-\sigma\partial e^{-(\sigma/2)\partial^2}$ (\decl{heatOp_X_mul}); all
-    in \file{FiniteFreeCurves/Score/Hermite.lean}, over any field of characteristic zero.
+    $[e^{-(\sigma/2)\partial^2},x]=-\sigma\partial e^{-(\sigma/2)\partial^2}$ (\decl{heatOp_X_mul}); these
+    facts are proved in \file{FiniteFreeCurves/Score/Hermite.lean}, over any field of
+    characteristic zero.
   \item $H_{n,\tau}=e^{-(\tau/2)\partial^2}x^n$ (\decl{heatPoly}), for every $\tau$, satisfies
     $H_{n+1,\tau}=xH_{n,\tau}-\tau H_{n,\tau}'$, $H_{n+1,\tau}'=(n+1)H_{n,\tau}$ and
     $\tau H''-xH'+nH=0$; the last equation characterizes it among monic polynomials of degree

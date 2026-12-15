@@ -30,7 +30,8 @@ and that its Comparator theorem is listed in \file{comparator.json} and proved i
 \file{comparator/Solution.lean} by that declaration; that every Comparator theorem is some
 main result; that every declaration of the statement map is declared in the stated module; and
 that every Lean name in the statement map of Appendix~\ref{ch:map} appears in the
-\lean{alignment} section. With the option \lean{--lean}, run after a build, it also asks Lean
+\lean{alignment} section; and that \file{comparator/Challenge.lean} copies the vocabulary module
+exactly (\cref{ssec:lean-comparator}). With the option \lean{--lean}, run after a build, it also asks Lean
 itself to resolve every declaration named in the file, to confirm the file it lives in, and to
 compute its axioms, which must be among those stated for the whole project and, for a main
 result, exactly those stated for it.

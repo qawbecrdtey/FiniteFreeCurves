@@ -1,6 +1,7 @@
 module
 
 -- The root module of the main library: every module under `FiniteFreeCurves/` is imported here.
+public import FiniteFreeCurves.Vocabulary
 public import FiniteFreeCurves.Polynomial.RealRooted
 public import FiniteFreeCurves.Polynomial.RootVector
 public import FiniteFreeCurves.Polynomial.Statistics

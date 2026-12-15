@@ -8,9 +8,9 @@ finite set \lean{s} is \lean{∑ i ∈ s, f i}, and products are written with \l
 way; \lean{s.card}, also written \lean{#s}, is the number of elements. The score of a root vector,
 $s(\alpha)_i=\sum_{j\ne i}(\alpha_i-\alpha_j)^{-1}$ (\cref{def:score}), is defined in exactly
 these terms:
-\begin{leanexcerpt}{FiniteFreeCurves/Score/Def.lean}
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
 /-- The score vector `s(α)ᵢ = ∑_{j ≠ i} (αᵢ - αⱼ)⁻¹` (paper eq. (1)). -/
-noncomputable def score (α : Fin n → ℝ) : Fin n → ℝ :=
+noncomputable def score {n : ℕ} (α : Fin n → ℝ) : Fin n → ℝ :=
   fun i ↦ ∑ j ∈ univ.erase i, (α i - α j)⁻¹
 \end{leanexcerpt}
 The score is a vector, so its value is a function \lean{fun i ↦ …} of the index; its $i$-th
@@ -40,7 +40,7 @@ $\{1,2\}$ are different multisets and $\{1,1,2\}=\{1,2,1\}$. Mathlib's type is
 roots, each repeated according to its multiplicity; \lean{Multiset.card p.roots} is their number,
 \lean{p.roots.Nodup} says that no root is repeated, and \lean{p.roots.toFinset} is the finite set
 of distinct roots. To turn the roots into a \emph{vector}, the library sorts them:
-\begin{leanexcerpt}{FiniteFreeCurves/Polynomial/RootVector.lean}
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
 noncomputable def sortedRoots (n : ℕ) (p : ℝ[X]) : Fin n → ℝ :=
   ((p.roots.sort (· ≤ ·)).getD · 0)
 \end{leanexcerpt}

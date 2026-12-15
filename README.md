@@ -260,11 +260,16 @@ an independent witness. [`comparator/`](comparator/) therefore applies
 [Comparator](https://github.com/leanprover/comparator), the Lean FRO's trustworthy judge for Lean
 proofs, to the results above:
 [`Challenge.lean`](comparator/Challenge.lean) states them and leaves every proof `sorry`,
+importing only Mathlib (as the [Palomar](https://github.com/PalomarRegistry/PalomarPolicy)
+registry requires), with the definitions they mention copied verbatim from
+[`FiniteFreeCurves/Vocabulary.lean`](FiniteFreeCurves/Vocabulary.lean);
 [`Solution.lean`](comparator/Solution.lean) states the same theorems and proves each by one
 application of the library, and Comparator then verifies that
 
 1. every statement in the solution is character-for-character the challenge's, and every constant
-   either mentions is the same declaration in both environments;
+   either mentions is the same declaration in both environments — the copied definitions
+   included, term for term, which is why they are a copy of one library module (see
+   `comparator/README.md`);
 2. the whole proof-term closure uses no axiom outside the configuration's permitted list;
 3. the Lean kernel accepts that closure, replayed from a text export by a separate, sandboxed
    process, which never reads an `.olean`.
@@ -293,7 +298,7 @@ through the kernel and lists the axioms it meets — `propext`, `Quot.sound` and
 `comparator/README.md` applies here too).
 
 What this does **not** certify is the definitions: the challenge is phrased in the project's own
-vocabulary, so `defect` and `curvePoly` are trusted input, and justifying them against the paper
+vocabulary, so `defect` and `curvePoly` are trusted input (readable in the challenge itself), and justifying them against the paper
 is the book's job. `comparator/README.md` says exactly what is and is not covered.
 
 ---
@@ -364,7 +369,7 @@ compiles its Lean examples. `make old` builds the previous edition.
 ## Repository layout
 
 ```
-FiniteFreeCurves.lean, FiniteFreeCurves/   the paper itself (Sections 2–8), 59 modules
+FiniteFreeCurves.lean, FiniteFreeCurves/   the paper itself (Sections 2–8), 60 modules
 ToMathlib.lean,        ToMathlib/          general lemmas destined for Mathlib, 163 modules
 Walsh.lean,            Walsh/              Walsh's theorem: ⊞ₙ preserves real-rootedness (proved)
 Fujie.lean,            Fujie/              Fujie's atom theorem (proved)
@@ -373,7 +378,7 @@ comparator/                                the Comparator challenge/solution che
 comparator.json                            the Comparator config (16 headline results)
 papers/                                    the book
 records/                                   session records
-tools/                                     the checker of formalization.yaml
+tools/                                     the checker of formalization.yaml; the Comparator mismatch lister
 formalization.yaml                         the project's self-report
 ```
 
@@ -390,6 +395,10 @@ The main library follows the paper's sections, one paper concept per file:
 | `Tangent/` | §6 | ch. 15 | the tangent convolution at a collision, branches, discriminant |
 | `Geometry/` | §7 | ch. 16 | local equations, ordinary singularities, the arrangement, the real covering |
 | `Outlook/` | §8, App. A–B | ch. 17 | the stability conjecture, the Hermite coupling spectrum, local convergence |
+
+The definitions the headline statements mention (28, from `RealRooted` to `collisionLocus`) are made
+together in `FiniteFreeCurves/Vocabulary.lean`, which the Comparator challenge copies verbatim, and
+developed in the directories above.
 
 **Three subprojects.** Walsh's theorem, Fujie's atom theorem and the Helton–Vinnikov theorem are
 external results with substantial proofs, so each is its own Lean library with one named

@@ -19,7 +19,7 @@ $h(\cdot\,,y,t)$ is monic of degree $n$ and, for every $m$, the coefficient of $
 $h(\cdot\,,y,t)$ is $P_m(y,t)$ for a homogeneous polynomial $P_m\in\R[y,t]$ of degree $n-m$.
 \end{definition}
 
-\begin{leanexcerpt}{FiniteFreeCurves/Curve/TernaryForm.lean}
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
 structure IsMonicTernaryForm (n : ℕ) (h : ℝ → ℝ → ℝ[X]) : Prop where
   /-- Every fiber is monic. -/
   monic : ∀ y t, (h y t).Monic

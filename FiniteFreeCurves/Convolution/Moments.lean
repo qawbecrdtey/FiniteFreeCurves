@@ -3,8 +3,6 @@ module
 public import FiniteFreeCurves.Convolution.Covariance
 public import FiniteFreeCurves.Polynomial.Statistics
 
-import Mathlib.Tactic.LinearCombination
-
 @[expose] public section
 
 /-!

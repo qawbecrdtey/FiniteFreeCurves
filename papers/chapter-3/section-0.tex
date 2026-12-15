@@ -37,8 +37,10 @@ The chapter assumes the reading conventions of \cref{ch:lean}: vectors are funct
 \lean{Fin n → ℝ} with indices starting at $0$ in Lean (we write $\alpha_1,\dots,\alpha_n$ in the
 text), roots form a multiset, and Lean's functions are total, so that expressions such as $1/0$
 or ``the third root of a quadratic'' have values (\cref{sec:lean-objects,sec:lean-junk}). All of
-the Lean code quoted here is in \file{FiniteFreeCurves/Polynomial/}, apart from a few general
-lemmas about Mathlib's objects that live in \file{ToMathlib/} (\cref{sec:lean-layout}).
+the Lean code quoted here is in \file{FiniteFreeCurves/Polynomial/}, apart from the four
+definitions that belong to the vocabulary of the headline statements
+(\file{FiniteFreeCurves/Vocabulary.lean}) and a few general lemmas about Mathlib's objects that
+live in \file{ToMathlib/} (\cref{sec:lean-layout}).
 
 \paragraph{The dictionary at a glance.}
 \Cref{tab:poly-dictionary} lists the objects of this chapter with the paper's notation and the

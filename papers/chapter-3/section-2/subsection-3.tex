@@ -17,7 +17,7 @@ roots of $p$ in nondecreasing order, $\lambda_1(p)\le\dots\le\lambda_n(p)$. The 
 out of the notation $\lambda(p)$; it will always be clear from the context.
 \end{definition}
 
-\begin{leanexcerpt}{FiniteFreeCurves/Polynomial/RootVector.lean}
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
 noncomputable def sortedRoots (n : ℕ) (p : ℝ[X]) : Fin n → ℝ :=
   ((p.roots.sort (· ≤ ·)).getD · 0)
 \end{leanexcerpt}

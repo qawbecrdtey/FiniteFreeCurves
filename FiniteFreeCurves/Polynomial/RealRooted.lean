@@ -1,7 +1,6 @@
 module
 
-public import Mathlib.Algebra.Polynomial.Splits
-public import Mathlib.Basic.Real.Basic
+public import FiniteFreeCurves.Vocabulary
 public import ToMathlib.Algebra.Polynomial.Roots
 
 @[expose] public section
@@ -9,7 +8,7 @@ public import ToMathlib.Algebra.Polynomial.Roots
 /-!
 # Real-rooted and simple-rooted polynomials
 
-The paper works with "monic real-rooted polynomials of degree `n`". This file fixes the two
+The paper works with "monic real-rooted polynomials of degree `n`". This file develops the two
 predicates the whole project uses for the roots of a real polynomial (book, ch. 3):
 
 * `FiniteFree.RealRooted p`: `p` splits over `ℝ`, i.e. it has `natDegree p` real roots counted
@@ -37,21 +36,15 @@ replace the three-line unfolding through `Multiset.nodup_iff_count_le_one` and
 
 The zero polynomial splits vacuously; the project always pairs `RealRooted` with `Monic`, which
 excludes it.
+
+The definitions of `RealRooted` and `SimpleRooted` are made in `FiniteFreeCurves/Vocabulary.lean`,
+with every other definition that a headline statement of `comparator/` mentions (that module says
+why); this file develops them.
 -/
 
 open Polynomial
 
 namespace FiniteFree
-
-/-- A real polynomial is real-rooted when it splits over `ℝ`. -/
-abbrev RealRooted (p : ℝ[X]) : Prop := p.Splits
-
-/-- Real-rooted with pairwise distinct roots. -/
-structure SimpleRooted (p : ℝ[X]) : Prop where
-  /-- A simple-rooted polynomial is real-rooted. -/
-  realRooted : RealRooted p
-  /-- The multiset of roots of a simple-rooted polynomial has no repetition. -/
-  nodup : p.roots.Nodup
 
 /-- Every root of a simple-rooted polynomial is simple. -/
 theorem SimpleRooted.rootMultiplicity_le_one {p : ℝ[X]} (hp : SimpleRooted p) (x : ℝ) :

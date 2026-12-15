@@ -48,8 +48,10 @@ The arrangement fixes the direction of the imports. The interface statements are
 the main library's definitions --- \decl{RealRooted}, \decl{SimpleRooted}, $\ffc$,
 \decl{IsMonicTernaryForm}, \decl{Represents} --- so each external library imports modules of the
 main library that come before the interface: modules of \file{FiniteFreeCurves/Polynomial/} and
-\file{FiniteFreeCurves/Convolution/} (the definition of $\ffc$ and, for the proof of Fujie's
-theorem, its derivative and multiplicity lemmas), and \file{FiniteFreeCurves/Curve/TernaryForm.lean}.
+\file{FiniteFreeCurves/Convolution/} (the algebra of $\ffc$ and, for the proof of Fujie's
+theorem, its derivative and multiplicity lemmas), \file{FiniteFreeCurves/Curve/TernaryForm.lean},
+and through them the vocabulary module, where these definitions are made
+(\cref{ssec:lean-package}).
 The modules of the main library further down the line import the interface. Between the
 three external libraries there is one import: the proof of Fujie's theorem uses Walsh's, so
 \file{Fujie/} imports \file{Walsh/Statement.lean}. There are no cycles.

@@ -15,11 +15,12 @@ $xI-yA-tB$ is a \term{determinantal representation} of $h$, and call $xI-yA-tB$ 
 \term{pencil}; it is \emph{symmetric} or \emph{Hermitian} when $A$ and $B$ are.
 \end{definition}
 
-\begin{leanexcerpt}{FiniteFreeCurves/Curve/TernaryForm.lean}
-def Represents (A B : Matrix (Fin n) (Fin n) ℝ) (h : ℝ → ℝ → ℝ[X]) : Prop :=
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+def Represents {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℝ) (h : ℝ → ℝ → ℝ[X]) : Prop :=
   ∀ y t, (y • A + t • B).charpoly = h y t
 -- ⋯
-def RepresentsOver (R : Type*) [CommRing R] [Algebra ℝ R] (A B : Matrix (Fin n) (Fin n) R)
+def RepresentsOver
+    {n : ℕ} (R : Type*) [CommRing R] [Algebra ℝ R] (A B : Matrix (Fin n) (Fin n) R)
     (h : ℝ → ℝ → ℝ[X]) : Prop :=
   ∀ y t : ℝ, (y • A + t • B).charpoly = (h y t).map (algebraMap ℝ R)
 \end{leanexcerpt}

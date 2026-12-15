@@ -34,26 +34,28 @@ of degree $n$} is the polynomial
 \]
 \end{definition}
 
-\begin{leanexcerpt}{FiniteFreeCurves/Convolution/Def.lean}
-variable (K : Type*) [Field K]
--- ⋯
-def convWeight (n i j : ℕ) : K :=
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+def convWeight (K : Type*) [Field K] (n i j : ℕ) : K :=
   ((n - i).factorial * (n - j).factorial : K) / (n.factorial * (n - (i + j)).factorial)
-
-variable {K}
 -- ⋯
-noncomputable def conv (n : ℕ) (p q : K[X]) : K[X] :=
+noncomputable def conv {K : Type*} [Field K] (n : ℕ) (p q : K[X]) : K[X] :=
   ∑ k ∈ range (n + 1), ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal k,
     (convWeight K n ij.1 ij.2 * p.coeff (n - ij.1) * q.coeff (n - ij.2)) • X ^ (n - k)
-
-@[inherit_doc] scoped notation:70 p:71 " ⊞[" n "] " q:71 => conv n p q
 \end{leanexcerpt}
 
 The Lean text is a word-for-word transcription. The weight \decl{convWeight} is an element of
-the field $K$; the inner sum runs over the pairs $(i,j)$ with $i+j=k$ (Mathlib's
-\lean{antidiagonal k}); and the notation \lean{p ⊞[n] q} for \lean{conv n p q} is available after
-\lean{open FiniteFree}. The degree $n$ is an explicit argument, as it is a subscript in the
-paper. Reading the coefficient back off the definition is \decl{coeff_conv}:
+the field $K$, which it takes as an explicit argument, since $K$ cannot be read off three natural
+numbers; the inner sum runs over the pairs $(i,j)$ with $i+j=k$ (Mathlib's
+\lean{antidiagonal k}). The degree $n$ is an explicit argument, as it is a subscript in the
+paper. The module that develops the convolution, \file{FiniteFreeCurves/Convolution/Def.lean},
+introduces the notation \lean{p ⊞[n] q} for \lean{conv n p q}, available after
+\lean{open FiniteFree}:
+
+\begin{leanexcerpt}{FiniteFreeCurves/Convolution/Def.lean}
+@[inherit_doc] scoped notation:70 p:71 " ⊞[" n "] " q:71 => conv n p q
+\end{leanexcerpt}
+
+\noindent Reading the coefficient back off the definition is \decl{coeff_conv}:
 
 \begin{leanexcerpt}{FiniteFreeCurves/Convolution/Def.lean}
 theorem coeff_conv (p q : K[X]) {k : ℕ} (hk : k ≤ n) :

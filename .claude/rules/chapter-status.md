@@ -18,6 +18,15 @@ without new evidence). `Convolution/` is in `.claude/mathematics.md`; Helton–V
 `.claude/rules/helton-vinnikov/`. Chapter numbers are the current book's; "the book" in the notes
 below is the previous edition (`papers/old/`), whose plans they record.
 
+**Where the definitions are.** The 28 definitions the headline statements mention (`RealRooted`,
+`SimpleRooted`, `rootPoly`, `sortedRoots`, `convWeight`, `conv`, `score`, `fisherInfo`,
+`invFisher`, `gapDisc`, `entropyPower`, `heatOp`, `heatPoly`, `rootMap`, `jacobian`,
+`separatelyCentered`, `IsMonicTernaryForm`, `SplitsIntoLines`, `Represents`, `RepresentsOver`,
+`curvePoly`, `offDiagEnergy`, `defect`, `splitLocus`, `IsHermiteRoots`, `coordFun`,
+`coordSubspace`, `collisionLocus`) are *made* in `FiniteFreeCurves/Vocabulary.lean`, copied
+verbatim into the Comparator challenge (`.claude/comparator.md`); the notes below name each in
+the module that *develops* it.
+
 ## Walsh (`Walsh/`, book ch. 5; `records/20260914_055709`)
 `FiniteFree.RealRooted.conv (hp : RealRooted p) (hq : RealRooted q) (hpn : p.natDegree = n)
 (hqn : q.natDegree = n) : RealRooted (p ⊞[n] q)` — no `Monic` (the book had it). Laguerre for
@@ -50,7 +59,8 @@ fderiv …`, swap and permutation covariance), `Transport.lean` (`heatFlow`,
 ## `Curve/` forms and pencils (book ch. 10)
 `TernaryForm.lean`: `IsMonicTernaryForm`, `HyperbolicFamily`, `SplitsIntoLines n h` (moved down
 from the planned `Defect.lean`), `Represents A B h := ∀ y t, (y • A + t • B).charpoly = h y t`
-(also the Helton–Vinnikov conclusion); the layer `HeltonVinnikov/` imports, no convolution.
+(also the Helton–Vinnikov conclusion); the layer `HeltonVinnikov/` imports, no convolution
+theory (only `Vocabulary.lean`'s definitions, `conv` among them).
 `Form.lean`: `curvePoly α β u v y t := rootPoly (y • α + t • u) ⊞[n] rootPoly (y • β + t • v)`,
 `curvePoly_smul` (every `c`, via `scaleRoots`), `isMonicTernaryForm_curvePoly`,
 `hyperbolicFamily_curvePoly`, `curve` in `Projectivization ℝ (Fin 3 → ℝ)` tested on `P.rep`.

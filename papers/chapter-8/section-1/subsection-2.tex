@@ -10,8 +10,8 @@ The \term{probabilists' Hermite polynomial} is $\He_n=H_{n,1}$, and the \term{un
 Hermite polynomial} of degree $n\ge2$ is $\check H_n=H_{n,1/(n-1)}$.
 \end{definition}
 
-\begin{leanexcerpt}{FiniteFreeCurves/Score/Hermite.lean}
-noncomputable def heatPoly (n : ℕ) (τ : K) : K[X] := heatOp n τ (X ^ n)
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+noncomputable def heatPoly {K : Type*} [Field K] (n : ℕ) (τ : K) : K[X] := heatOp n τ (X ^ n)
 \end{leanexcerpt}
 
 Since $\partial^{2k}x^n=\frac{n!}{(n-2k)!}x^{n-2k}$ for $2k\le n$ and $0$ otherwise, the

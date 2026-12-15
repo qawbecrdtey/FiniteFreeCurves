@@ -9,8 +9,8 @@ $x$ with derivative the linear map $L$, and \lean{fderiv ℝ f x} is that deriva
 $L$ is \lean{E →L[ℝ] F}, the continuous $\R$-linear maps from $E$ to $F$; in finite dimension
 every linear map is continuous, and the reader may read \lean{→L[ℝ]} as ``linear map''. The
 Jacobian of the root map is defined this way:
-\begin{leanexcerpt}{FiniteFreeCurves/Score/RootMap.lean}
-noncomputable def jacobian (α β : Fin n → ℝ) :
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+noncomputable def jacobian {n : ℕ} (α β : Fin n → ℝ) :
     ((Fin n → ℝ) × (Fin n → ℝ)) →L[ℝ] (Fin n → ℝ) :=
   fderiv ℝ (fun w : (Fin n → ℝ) × (Fin n → ℝ) ↦ rootMap w.1 w.2) (α, β)
 \end{leanexcerpt}

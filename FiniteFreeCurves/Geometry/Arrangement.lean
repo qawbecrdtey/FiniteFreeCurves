@@ -67,6 +67,10 @@ distinctness of the pieces, which are the support bound and so need both `α°` 
 injective. `collisionLocus_self` does need `2 ≤ n`, since it is `collisionLocus_eq` at `r = n`;
 its conclusion happens to be true for `n ≤ 1` as well (there every velocity is split and every
 fiber has a root), but that is a different argument and is not formalized.
+
+The definitions of `coordFun`, `coordSubspace` and `collisionLocus` are made in
+`FiniteFreeCurves/Vocabulary.lean`, with every other definition that a headline statement of
+`comparator/` mentions (that module says why); this file develops them.
 -/
 
 open Polynomial Finset
@@ -77,13 +81,6 @@ namespace FiniteFree
 variable {n : ℕ} {α β : Fin n → ℝ}
 
 /-! ### Coordinates on the space of velocities -/
-
-/-- The coordinate functional of an input label on a velocity `w = u ⊕ v`: the label `inl i`
-reads the `i`-th coordinate of the first velocity, the label `inr i` the `i`-th coordinate of
-the second. The `2n` labels are the indices of the paper's `ℝ^S`. -/
-def coordFun (j : Fin n ⊕ Fin n) : ((Fin n → ℝ) × (Fin n → ℝ)) →ₗ[ℝ] ℝ :=
-  j.elim (fun i ↦ (LinearMap.proj i).comp (LinearMap.fst ℝ (Fin n → ℝ) (Fin n → ℝ)))
-    fun i ↦ (LinearMap.proj i).comp (LinearMap.snd ℝ (Fin n → ℝ) (Fin n → ℝ))
 
 /-- The coordinate of a left label. -/
 @[simp] theorem coordFun_inl (i : Fin n) (w : (Fin n → ℝ) × (Fin n → ℝ)) :
@@ -124,13 +121,6 @@ theorem coordFun_sum_smul_coordVec (T : Finset (Fin n ⊕ Fin n)) (g : Fin n ⊕
   rw [map_sum]
   simp only [map_smul, coordFun_coordVec, smul_eq_mul, mul_ite, mul_one, mul_zero]
   exact Finset.sum_ite_eq T k g
-
-/-- `ℝ^S`: the velocities supported on the input labels of `S` (paper eq. (89)). -/
-def coordSubspace (S : Finset (Fin n ⊕ Fin n)) : Submodule ℝ ((Fin n → ℝ) × (Fin n → ℝ)) where
-  carrier := {w | ∀ j ∉ S, coordFun j w = 0}
-  add_mem' hw hw' j hj := by rw [map_add, hw j hj, hw' j hj, add_zero]
-  zero_mem' j _ := map_zero _
-  smul_mem' c _ hw j hj := by rw [map_smul, hw j hj, smul_zero]
 
 /-- Membership in `ℝ^S`, by definition: the coordinates outside `S` vanish. -/
 theorem mem_coordSubspace {S : Finset (Fin n ⊕ Fin n)} {w : (Fin n → ℝ) × (Fin n → ℝ)} :
@@ -309,11 +299,6 @@ theorem splitLocus_sup_coordSubspace_injOn (hn : 2 ≤ n) (hα : Function.Inject
   exact Finset.Subset.antisymm (key S S' hS' heq.le) (key S' S hS heq.ge)
 
 /-! ### The collision locus -/
-
-/-- `Σ_r`: the velocities for which some real fiber of the curve carries a root of multiplicity
-at least `r` (paper Theorem 7.2). -/
-def collisionLocus (α β : Fin n → ℝ) (r : ℕ) : Set ((Fin n → ℝ) × (Fin n → ℝ)) :=
-  {w | ∃ y t x : ℝ, (y, t) ≠ 0 ∧ r ≤ (curvePoly α β w.1 w.2 y t).rootMultiplicity x}
 
 /-- Paper Theorem 7.2, eq. (89): the real collision arrangement. For `2 ≤ r ≤ n` the set of
 velocities with a real fiber carrying a root of multiplicity at least `r` is the union of the

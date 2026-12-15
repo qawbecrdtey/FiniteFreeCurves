@@ -6,9 +6,6 @@ public import ToMathlib.Algebra.Polynomial.Taylor
 public import ToMathlib.RingTheory.Polynomial.Hermite.Basic
 public import ToMathlib.RingTheory.Polynomial.ScaleRoots
 
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-
 @[expose] public section
 
 /-!
@@ -62,6 +59,10 @@ associativity of `⊞[n]`.
 The two coefficients `(H_{n+1,τ})_n = 0` and `(H_{n+2,τ})_n = -τ (n+2)(n+1)/2`
 (`coeff_heatPoly_succ`, `coeff_heatPoly_add_two`) are what the mean and the variance of the
 roots of `H_{n,τ}` are read off from (`Score/HermiteRoots.lean`).
+
+The definitions of `heatOp` and `heatPoly` are made in `FiniteFreeCurves/Vocabulary.lean`, with
+every other definition that a headline statement of `comparator/` mentions (that module says why);
+this file develops them.
 -/
 
 open Polynomial Finset
@@ -71,11 +72,6 @@ namespace FiniteFree
 variable {K : Type*} [Field K] [CharZero K] {n : ℕ}
 
 /-! ### The heat operator -/
-
-/-- The heat operator `exp(-(σ/2) ∂²)` on polynomials, truncated after `n + 1` terms
-(enough for polynomials of degree `≤ 2n + 1`), as a linear endomorphism of `K[X]`. -/
-noncomputable def heatOp (n : ℕ) (σ : K) : K[X] →ₗ[K] K[X] :=
-  ∑ k ∈ range (n + 1), ((-σ / 2) ^ k / k.factorial) • (derivative ^ (2 * k))
 
 omit [CharZero K] in
 /-- The heat operator as a finite sum of iterated derivatives. -/
@@ -204,9 +200,6 @@ theorem heatOp_monic {p : K[X]} (hp : p.Monic) (σ : K) : (heatOp n σ p).Monic 
   exact hp
 
 /-! ### The Hermite polynomials `H_{n,τ}` -/
-
-/-- The Hermite polynomial `H_{n,τ} = exp(-(τ/2) ∂²) Xⁿ` (paper eq. (5)). -/
-noncomputable def heatPoly (n : ℕ) (τ : K) : K[X] := heatOp n τ (X ^ n)
 
 omit [CharZero K] in
 /-- `H_{0,τ} = 1`. -/

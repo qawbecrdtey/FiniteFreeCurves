@@ -25,9 +25,9 @@ theorem splitLocus_inf_separatelyCentered (α β : Fin n → ℝ) :
 In Lean the intersection of two subspaces is their infimum $\sqcap$ in the lattice of submodules. The
 lemma lives in \file{FiniteFreeCurves/Curve/SingularDirection.lean} rather than next to the
 definition of the split locus because it is the only statement about $\Lsplit$ that mentions
-$\Vsp$. The space $\Vsp$ is defined in \file{FiniteFreeCurves/Score/Transport.lean}, together with
-the heat flow and score transport, and \file{FiniteFreeCurves/Curve/Split.lean} does not import
-that module: the classification is independent of the heat-flow machinery.
+$\Vsp$. The theory of $\Vsp$ is developed in \file{FiniteFreeCurves/Score/Transport.lean},
+together with the heat flow and score transport, and \file{FiniteFreeCurves/Curve/Split.lean}
+does not import that module: the classification is independent of the heat-flow machinery.
 
 \begin{proof}[Proof of \cref{cor:split-singular}]
 Let $w=u\oplus v\in\Vsp$.

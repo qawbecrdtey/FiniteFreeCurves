@@ -46,9 +46,10 @@ of `records/20260922_013530`. The rules, which still bind:
   discharge the assumption without touching consumers; a session that changes a statement
   records it and mirrors it in the book.
 - **Import direction.** Statements are phrased in the main library's foundational definitions
-  (`RealRooted`, `SimpleRooted`, `⊞[n]`, `IsMonicTernaryForm`, `Represents` — the last two in
-  `Curve/TernaryForm.lean`), so a subproject may import foundational modules (`Polynomial/…`,
-  `Convolution/Def`, `Curve/TernaryForm`) and downstream modules import the statement. Keep the
+  (`RealRooted`, `SimpleRooted`, `⊞[n]`, `IsMonicTernaryForm`, `Represents`, all made in
+  `Vocabulary.lean`), so a subproject may import foundational modules (`Polynomial/…`,
+  `Convolution/Def`, `Curve/TernaryForm`, which import it) and downstream modules import the
+  statement. Keep the
   graph acyclic; put a definition in the lowest layer that needs it. Subprojects import each
   other's `Statement.lean` in one direction only: `Fujie/` imports `Walsh.Statement`.
 - **In the book**: `sec:lean-layout` (ch. 2) describes the libraries and the interfaces, the

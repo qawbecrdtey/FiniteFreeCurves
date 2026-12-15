@@ -16,10 +16,13 @@ A family $h\colon\R\to\R\to\R[X]$ \term{splits into $n$ lines} if there are $\ga
 $h(\cdot\,,y,t)=P_{y\gamma+tz}$ for all $y,t$.
 \end{definition}
 
-\begin{leanexcerpt}{FiniteFreeCurves/Curve/TernaryForm.lean}
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
 def SplitsIntoLines (n : ℕ) (h : ℝ → ℝ → ℝ[X]) : Prop :=
   ∃ γ z : Fin n → ℝ, ∀ y t, h y t = rootPoly (y • γ + t • z)
--- ⋯
+\end{leanexcerpt}
+Its unnormalized companion is defined in the module that develops ternary forms,
+\file{FiniteFreeCurves/Curve/TernaryForm.lean}:
+\begin{leanexcerpt}{FiniteFreeCurves/Curve/TernaryForm.lean}
 def IsProductOfLinearForms (n : ℕ) (h : ℝ → ℝ → ℝ[X]) : Prop :=
   ∃ a b c : Fin n → ℝ, ∀ y t, h y t = ∏ i, (C (a i) * X + C (b i * y + c i * t))
 \end{leanexcerpt}

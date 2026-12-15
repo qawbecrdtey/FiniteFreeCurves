@@ -42,13 +42,13 @@ when the score is a multiple of the centered vector, as in the first two cases.
 \end{example}
 
 In Lean the two quantities are
-\begin{leanexcerpt}{FiniteFreeCurves/Score/Information.lean}
-noncomputable def fisherInfo (α : Fin n → ℝ) : ℝ :=
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+noncomputable def fisherInfo {n : ℕ} (α : Fin n → ℝ) : ℝ :=
   4 / (n * ((n : ℝ) - 1) ^ 2) * ∑ i, score α i ^ 2
 
 open Classical in
 /-- Reciprocal Fisher information `1 / Φₙ`, extended by `0` to repeated roots. -/
-noncomputable def invFisher (α : Fin n → ℝ) : ℝ :=
+noncomputable def invFisher {n : ℕ} (α : Fin n → ℝ) : ℝ :=
   if Function.Injective α then (fisherInfo α)⁻¹ else 0
 \end{leanexcerpt}
 The line \lean{open Classical in} lets the definition branch on the proposition

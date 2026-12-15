@@ -77,6 +77,10 @@ monic in `x`; that this is the paper's statement and not a special case of it is
 
 No hypothesis on `n` is needed anywhere: for `n ≤ 1` every fiber of `h_w` already splits into
 lines and both sides of the identity are `0`.
+
+The definition of `defect` is made in `FiniteFreeCurves/Vocabulary.lean`, with every other
+definition that a headline statement of `comparator/` mentions (that module says why); this file
+develops it.
 -/
 
 open Polynomial Matrix Finset
@@ -131,14 +135,6 @@ theorem exists_herm_pencil (α β u v : Fin n → ℝ) :
     ∃ A B : Matrix (Fin n) (Fin n) ℂ, A.IsHermitian ∧ B.IsHermitian ∧
       RepresentsOver ℂ A B (curvePoly α β u v) :=
   heltonVinnikovHermitian (isMonicTernaryForm_curvePoly α β u v) (realRooted_curvePoly α β u v)
-
-/-! ### The defect -/
-
-/-- The Jacobian defect `‖w‖² - ‖Jw‖² + 2n ū v̄`, the left-hand side of paper eq. (10). It
-depends only on the root map, not on any determinantal representation. -/
-noncomputable def defect (α β u v : Fin n → ℝ) : ℝ :=
-  ∑ i, u i ^ 2 + ∑ i, v i ^ 2 - ∑ i, jacobian α β (u, v) i ^ 2 +
-    2 * n * (𝔼 i, u i) * (𝔼 i, v i)
 
 /-! ### The identity, for a Hermitian pencil over `ℝ` or `ℂ` -/
 

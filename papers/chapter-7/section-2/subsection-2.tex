@@ -38,19 +38,25 @@ Like $1/\Fisher$ and the variance, it is homogeneous of degree $2$ in the roots
 (\cref{sec:score-invariance}).
 
 The library writes the three definitions with the sum and product over ordered pairs $i\ne j$,
-the same double sum as in the score:
-\begin{leanexcerpt}{FiniteFreeCurves/Score/Information.lean}
-noncomputable def gapDisc (α : Fin n → ℝ) : ℝ :=
+the same double sum as in the score. The gap product $D(\alpha)$ and the entropy power belong to
+the vocabulary of the headline statements, which the library defines in one module
+(\cref{sec:lean-layout}):
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+noncomputable def gapDisc {n : ℕ} (α : Fin n → ℝ) : ℝ :=
   ∏ i, ∏ j ∈ univ.erase i, |α i - α j|
 
+/-- Entropy power `𝒩ₙ(P_α) = exp (2 χₙ(P_α))`, extended by `0` to repeated roots. -/
+noncomputable def entropyPower {n : ℕ} (α : Fin n → ℝ) : ℝ :=
+  gapDisc α ^ (2 / (n * ((n : ℝ) - 1)))
+\end{leanexcerpt}
+The entropy itself is defined in \file{FiniteFreeCurves/Score/Information.lean}, the module that
+develops all three:
+\begin{leanexcerpt}{FiniteFreeCurves/Score/Information.lean}
 /-- Finite free entropy `χₙ(P_α) = (n(n-1))⁻¹ ∑_{i ≠ j} log |αᵢ - αⱼ|` (paper eq. (2)). -/
 noncomputable def entropy (α : Fin n → ℝ) : ℝ :=
   (n * ((n : ℝ) - 1))⁻¹ * ∑ i, ∑ j ∈ univ.erase i, log |α i - α j|
-
-/-- Entropy power `𝒩ₙ(P_α) = exp (2 χₙ(P_α))`, extended by `0` to repeated roots. -/
-noncomputable def entropyPower (α : Fin n → ℝ) : ℝ :=
-  gapDisc α ^ (2 / (n * ((n : ℝ) - 1)))
 \end{leanexcerpt}
+Here the degree \lean{n} is a variable of the file (\cref{ssec:lean-names}).
 The entropy is written as $\frac1{n(n-1)}\sum_{i\ne j}$ instead of the paper's
 $\frac2{n(n-1)}\sum_{i<j}$. The two agree because the summand is symmetric in $(i,j)$, and the
 ordered form needs no order on the index set. The entropy power is \emph{defined} by the right

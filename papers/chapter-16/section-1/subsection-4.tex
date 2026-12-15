@@ -19,8 +19,9 @@ has dimension $\abs S$ (\decl{finrank_coordSubspace}). In Lean the labels are th
 the disjoint union \lean{Fin n ⊕ Fin n}, with \lean{Sum.inl i} and \lean{Sum.inr j} for
 $(1,i)$ and $(2,j)$; \decl{coordFun} \lean{j} is the coordinate of label \lean{j}, and a
 direction is a pair \lean{(u, v)}.
-\begin{leanexcerpt}{FiniteFreeCurves/Geometry/Arrangement.lean}
-def coordSubspace (S : Finset (Fin n ⊕ Fin n)) : Submodule ℝ ((Fin n → ℝ) × (Fin n → ℝ)) where
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+def coordSubspace {n : ℕ} (S : Finset (Fin n ⊕ Fin n)) :
+    Submodule ℝ ((Fin n → ℝ) × (Fin n → ℝ)) where
   carrier := {w | ∀ j ∉ S, coordFun j w = 0}
 \end{leanexcerpt}
 
@@ -29,8 +30,8 @@ For $r\in\N$, $\Sigma_r\subseteq\R^{2n}$ is the set of directions $w$ for which 
 $h_w(\cdot,y,t)$, $(y,t)\ne0$, has a root of multiplicity at least $r$.
 \end{definition}
 
-\begin{leanexcerpt}{FiniteFreeCurves/Geometry/Arrangement.lean}
-def collisionLocus (α β : Fin n → ℝ) (r : ℕ) : Set ((Fin n → ℝ) × (Fin n → ℝ)) :=
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+def collisionLocus {n : ℕ} (α β : Fin n → ℝ) (r : ℕ) : Set ((Fin n → ℝ) × (Fin n → ℝ)) :=
   {w | ∃ y t x : ℝ, (y, t) ≠ 0 ∧ r ≤ (curvePoly α β w.1 w.2 y t).rootMultiplicity x}
 \end{leanexcerpt}
 By \cref{thm:geometry-ordinary}, $\Sigma_2$ is the set of directions whose curve has a real

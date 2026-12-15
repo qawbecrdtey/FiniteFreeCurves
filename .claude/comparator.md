@@ -26,6 +26,27 @@ exit 0. Exporter and kernels ship with the toolchain. **This machine has no `/ru
 
 - `Challenge.lean` and `Solution.lean` keep **identical statements**: change the statement in
   `Challenge.lean`, mirror it, and replace each `:= sorry` by the proving application.
+- **Palomar** ([policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md),
+  the registry the challenge is submitted to): the challenge is **one file importing only
+  Mathlib** (its import closure may hold only core, Mathlib, Tau Ceti, CSLib); ≤ 1000 lines and
+  100 KiB (warning above 300 / 32 KiB); every `.lean` file of the repository starts with
+  `module`; config keys only `challenge_module`, `solution_module`, `theorem_names`,
+  `permitted_axioms` (+ `definition_names`, `enable_nanoda`), axioms the standard three; Lean's
+  kernel and `con-ron` (or `con-leche`) must accept (`--paranoid` runs both).
+- **The challenge's definitions are a verbatim copy of `FiniteFreeCurves/Vocabulary.lean`**: its
+  import lines, and the text from `@[expose] public section` on between `-- BEGIN:` and `-- END`.
+  Comparator compares every constant reached as a *term* (`ConstantInfo ==`), and a restatement
+  that reads the same elaborates differently in another module: aux proofs `X._proof_N` are
+  shared per module (`mkAuxLemma`'s cache), instances depend on the imports (`conv`'s `•`),
+  universe names on section variables, and `simp [← h]` makes a private `_simp_N` named after the
+  module. So every definition a headline statement mentions lives in `Vocabulary.lean` (a new one
+  too); edit it there and re-copy; no proof there creates a private auxiliary; its imports are
+  Mathlib only and cover the challenge's statements, *with the solution's instances*: statements
+  elaborate in each file's environment (`Matrix.IsHermitian` over `ℂ` needs
+  `Mathlib.Analysis.CStarAlgebra.Classes`, else `NormedField.toNormedCommRing` ≠ the solution's
+  `CommCStarAlgebra.toNormedCommRing`). `tools/check-formalization-yaml.py` checks
+  the copy; `tools/comparator-mismatches.sh` lists *every* mismatching constant (`lake comparator`
+  stops at the first), in 5–10 minutes.
 - The `sorry`s of `Challenge.lean` are not open `sorry`s of the package and are not listed in
   records. `Challenge`/`Solution` are outside `defaultTargets`.
 - When a headline theorem changes shape or a new one enters `README.md`'s table, update both

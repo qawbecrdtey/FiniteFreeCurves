@@ -44,8 +44,8 @@ roots and negative for the Gaussian: the forces of the log-gas point away from t
 configuration.)
 
 In the library the score is defined for every vector:
-\begin{leanexcerpt}{FiniteFreeCurves/Score/Def.lean}
-noncomputable def score (α : Fin n → ℝ) : Fin n → ℝ :=
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+noncomputable def score {n : ℕ} (α : Fin n → ℝ) : Fin n → ℝ :=
   fun i ↦ ∑ j ∈ univ.erase i, (α i - α j)⁻¹
 \end{leanexcerpt}
 The sum runs over the finite set \lean{univ.erase i} of all indices other than \lean{i}, so this is

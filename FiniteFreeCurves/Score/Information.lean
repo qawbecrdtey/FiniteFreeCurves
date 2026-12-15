@@ -1,7 +1,6 @@
 module
 
 public import FiniteFreeCurves.Score.Def
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section
 
@@ -47,6 +46,10 @@ The second half of the file is the behaviour of the four quantities under the af
 under translation and under permutations of the coordinates. The hypotheses are the minimal
 ones: nothing on `c` where the formula makes both sides agree at `c = 0`, and `2 ≤ n` only
 where the exponent `2 / (n(n-1))` has to be nonzero.
+
+The definitions of `fisherInfo`, `invFisher`, `gapDisc` and `entropyPower` are made in
+`FiniteFreeCurves/Vocabulary.lean`, with every other definition that a headline statement of
+`comparator/` mentions (that module says why); this file develops them.
 -/
 
 open Polynomial Finset Real
@@ -57,27 +60,9 @@ variable {n : ℕ}
 
 /-! ### Definitions -/
 
-/-- Finite free Fisher information `Φₙ(P_α) = 4 / (n (n-1)²) · ‖s(α)‖²` (paper eq. (1)). -/
-noncomputable def fisherInfo (α : Fin n → ℝ) : ℝ :=
-  4 / (n * ((n : ℝ) - 1) ^ 2) * ∑ i, score α i ^ 2
-
-open Classical in
-/-- Reciprocal Fisher information `1 / Φₙ`, extended by `0` to repeated roots. -/
-noncomputable def invFisher (α : Fin n → ℝ) : ℝ :=
-  if Function.Injective α then (fisherInfo α)⁻¹ else 0
-
-/-- The product of the root gaps `∏_{i ≠ j} |αᵢ - αⱼ| = ∏_{i<j} (αᵢ - αⱼ)²`, the discriminant
-of `P_α`. -/
-noncomputable def gapDisc (α : Fin n → ℝ) : ℝ :=
-  ∏ i, ∏ j ∈ univ.erase i, |α i - α j|
-
 /-- Finite free entropy `χₙ(P_α) = (n(n-1))⁻¹ ∑_{i ≠ j} log |αᵢ - αⱼ|` (paper eq. (2)). -/
 noncomputable def entropy (α : Fin n → ℝ) : ℝ :=
   (n * ((n : ℝ) - 1))⁻¹ * ∑ i, ∑ j ∈ univ.erase i, log |α i - α j|
-
-/-- Entropy power `𝒩ₙ(P_α) = exp (2 χₙ(P_α))`, extended by `0` to repeated roots. -/
-noncomputable def entropyPower (α : Fin n → ℝ) : ℝ :=
-  gapDisc α ^ (2 / (n * ((n : ℝ) - 1)))
 
 /-! ### The gap product and the entropy -/
 

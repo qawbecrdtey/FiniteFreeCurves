@@ -6,6 +6,9 @@
 - `FiniteFreeCurves/` is organised by the paper's sections (the book's Appendix C lists the
   modules): `Polynomial/`, `Convolution/`, `Score/`, `Curve/`, `Equality/`,
   `Contraction/`, `Tangent/`, `Geometry/`, `Outlook/`. One paper concept per file, small files.
+  **Exception: `FiniteFreeCurves/Vocabulary.lean`** makes every definition a headline statement of
+  `comparator/` mentions (28), imports only Mathlib, and is copied verbatim into the challenge
+  (`.claude/comparator.md`); each definition's lemmas stay in the module of its subject.
 - Every declaration that is a numbered statement of the paper names it in its docstring
   (`/-- Paper Lemma 3.4: common collapse time. -/`).
 - **A lemma about Mathlib's objects only goes in `ToMathlib/`**, in Mathlib's namespace, over the

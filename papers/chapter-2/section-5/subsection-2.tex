@@ -10,7 +10,9 @@ Research Organization to judge proofs submitted to competitions, where the submi
 trusted. Comparator is part of Lake, Lean's build tool, as the command \lean{lake comparator}.
 
 Comparator works with two Lean files. The \emph{challenge}, \file{comparator/Challenge.lean},
-states the theorems, each with \lean{sorry} as its proof: it is the claim. The \emph{solution},
+states the theorems, each with \lean{sorry} as its proof: it is the claim. It imports nothing but
+Mathlib, so that it can be read and judged without the library, and therefore restates the
+twenty-eight definitions its statements use. The \emph{solution},
 \file{comparator/Solution.lean}, states the same theorems again, character for character, and
 proves each of them by a single application of a theorem of the library. For the Stam inequality
 the challenge is
@@ -58,7 +60,7 @@ as well by five further checkers that ship with Lean: a hardened build of Lean's
 corruption) and four independent implementations of its type theory (\lean{lean4lean},
 \lean{nanoda}, \lean{con-leche} and \lean{con-ron}), so that a bug in Lean's kernel alone cannot
 make a proof pass. The sixteen theorems pass this check too: all six checkers accept the
-91\,242 declarations of their proofs' closure.
+91\,297 declarations of their proofs' closure.
 
 \Cref{tab:lean-comparator} lists the sixteen theorems: the three external theorems (the
 Helton--Vinnikov theorem in its Hermitian form; the real symmetric form enters through
@@ -107,9 +109,26 @@ Theorem & Statement & In this book \\
 \bottomrule
 \end{longtable}
 
+\paragraph{Why the challenge copies a module.}
+The first point compares declarations as terms, not as texts, and for the restated definitions
+that is a strong requirement. Lean turns the text of a definition into a term by
+\emph{elaboration}, which fills in what the text leaves implicit: universe levels, the instances
+that give a meaning to addition or scalar multiplication, and small proofs, such as the proof that
+the numeral \lean{2} makes sense in \lean{ℝ}, which it stores as auxiliary theorems named after
+the definition (\lean{FiniteFree.defect._proof_1}). Two definitions of one module that need the
+same small proof share one auxiliary theorem, and the instances found depend on what the module
+imports. A restatement passes the first point only if it elaborates exactly as the library's
+definition does: the same text, with the same imports, in a module of the same shape. This is what
+the vocabulary module of \cref{ssec:lean-package} is for. The challenge consists of the
+vocabulary's import lines, its text copied verbatim between a line beginning
+\lean{-- BEGIN} and a line beginning \lean{-- END}, and the sixteen theorems; the checker of
+\cref{ssec:lean-yaml} verifies that the copy is exact. When a run fails at the first point,
+Comparator names the first declaration that differs, and the script
+\file{tools/comparator-mismatches.sh} lists all of them.
+
 What Comparator does \emph{not} check is as important as what it does. The challenge is written
 in the library's vocabulary: it speaks of \decl{invFisher}, \decl{rootMap}, \decl{curvePoly},
-\decl{defect}, and it takes these definitions as given. A run certifies that the library proves
-theorems of exactly the displayed shape about these objects, using only the three standard
-axioms; it does not certify that \decl{invFisher} is the paper's $1/\Fisher$ or that
+\decl{defect}, and it takes these definitions as given, restated in its own text where a reader
+can inspect them. A run certifies that the library proves theorems of exactly the displayed shape
+about exactly these definitions, using only the three standard axioms; it does not certify that \decl{invFisher} is the paper's $1/\Fisher$ or that
 \decl{defect} is the paper's defect. That is the subject of \cref{ssec:lean-limits}.

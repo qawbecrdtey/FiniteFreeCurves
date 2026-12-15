@@ -13,18 +13,23 @@ The \term{separately centered space} is the subspace
 \]
 \end{definition}
 
-\begin{leanexcerpt}{FiniteFreeCurves/Score/Transport.lean}
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
 def separatelyCentered (n : ℕ) : Submodule ℝ ((Fin n → ℝ) × (Fin n → ℝ)) where
   carrier := {w | ∑ i, w.1 i = 0 ∧ ∑ i, w.2 i = 0}
--- ⋯
+\end{leanexcerpt}
+
+A \lean{Submodule ℝ V} is a linear subspace of the real vector space \lean{V}; the definition
+gives its underlying set (\lean{carrier}) and, in the lines that follow it in the file, proves
+that the set contains $0$ and is closed under addition and scalar multiplication. The components
+of a pair \lean{w} are \lean{w.1} and \lean{w.2}. Membership is the defining condition, as the
+module of score transport records:
+
+\begin{leanexcerpt}{FiniteFreeCurves/Score/Transport.lean}
 theorem mem_separatelyCentered {w : (Fin n → ℝ) × (Fin n → ℝ)} :
     w ∈ separatelyCentered n ↔ ∑ i, w.1 i = 0 ∧ ∑ i, w.2 i = 0 :=
 \end{leanexcerpt}
 
-A \lean{Submodule ℝ V} is a linear subspace of the real vector space \lean{V}; the definition
-gives its underlying set (\lean{carrier}) and, in the elided lines, proves that the set contains
-$0$ and is closed under addition and scalar multiplication. The components of a pair
-\lean{w} are \lean{w.1} and \lean{w.2}. For $n\ge1$, $\Vsp$ has dimension $2n-2$: it is the
+\noindent For $n\ge1$, $\Vsp$ has dimension $2n-2$: it is the
 product of two copies of the hyperplane orthogonal to $\one$. It is the tangent space of the
 set of pairs $(\alpha,\beta)$ with prescribed means.
 

@@ -40,8 +40,10 @@ The chapter needs from earlier chapters only the vocabulary of root vectors: $P_
 (\cref{def:poly-rootpoly}), the sorted roots $\lambda(p)$ of a real-rooted polynomial
 (\cref{def:poly-sortedroots}), the mean $\mean\alpha$, the centered vector $\cen\alpha$ and the
 variance $\Var(\alpha)$ (\cref{def:poly-variance}). The convolution appears only in the
-statement of the two inequalities. The Lean definitions and theorems are in two files,
+statement of the two inequalities. The Lean theorems are in two files,
 \file{FiniteFreeCurves/Score/Def.lean} (the score) and
-\file{FiniteFreeCurves/Score/Information.lean} (everything else); both work with root vectors
+\file{FiniteFreeCurves/Score/Information.lean} (everything else, with the definition of the
+entropy); the other definitions belong to the vocabulary of the headline statements,
+\file{FiniteFreeCurves/Vocabulary.lean} (\cref{sec:lean-layout}). All of them work with root vectors
 \lean{α : Fin n → ℝ} and use only finite sums, so this is the most elementary chapter of the
 book's middle part.

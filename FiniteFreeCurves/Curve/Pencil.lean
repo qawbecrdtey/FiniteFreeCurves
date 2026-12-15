@@ -65,6 +65,10 @@ The existence of a unitary `U` diagonalising a Hermitian `A` with *monotone* eig
 velocity theorem is strictly more: that lemma only gives `Monotone γ`, and `γ` is injective
 exactly when `A` has distinct eigenvalues, i.e. when `A.charpoly` is simple-rooted. That is
 where the hypothesis comes from in Theorem 1.1, whose output `P_α ⊞[n] P_β` is assumed simple.
+
+The definition of `offDiagEnergy` is made in `FiniteFreeCurves/Vocabulary.lean`, with every other
+definition that a headline statement of `comparator/` mentions (that module says why); this file
+develops it.
 -/
 
 open Polynomial Matrix Finset
@@ -248,11 +252,6 @@ theorem sum_sq_sortedRoots_eq_sum_normSq {M : Matrix (Fin n) (Fin n) 𝕜} (hM :
   rw [h1, h2]
 
 /-! ### Trace and Frobenius identities -/
-
-/-- The off-diagonal energy of `B` in the eigenbasis `U` of `A`: `∑_{i ≠ j} ‖(Uᴴ B U)ᵢⱼ‖²`, the
-right-hand side `‖off_{A}(B)‖²_F` of Theorem 1.1. -/
-noncomputable def offDiagEnergy (U B : Matrix (Fin n) (Fin n) 𝕜) : ℝ :=
-  ∑ i, ∑ j ∈ univ.erase i, ‖(Uᴴ * B * U) i j‖ ^ 2
 
 /-- The squared Frobenius norm of `Uᴴ B U` is the sum of its diagonal squares and its
 off-diagonal energy. -/

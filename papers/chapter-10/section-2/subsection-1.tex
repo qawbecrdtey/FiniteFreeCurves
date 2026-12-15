@@ -25,13 +25,15 @@ For $\alpha,\beta,u,v\in\R^n$ and $w=u\oplus v$, the \term{curve polynomial} is 
 \]
 \end{definition}
 
-\begin{leanexcerpt}{FiniteFreeCurves/Curve/Form.lean}
-noncomputable def curvePoly (α β u v : Fin n → ℝ) (y t : ℝ) : ℝ[X] :=
-  rootPoly (y • α + t • u) ⊞[n] rootPoly (y • β + t • v)
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
+noncomputable def curvePoly {n : ℕ} (α β u v : Fin n → ℝ) (y t : ℝ) : ℝ[X] :=
+  conv n (rootPoly (y • α + t • u)) (rootPoly (y • β + t • v))
 \end{leanexcerpt}
 
 In keeping with \cref{dep:curve-families}, \lean{curvePoly α β u v} is the family of fibers of
-$h_w$: \lean{curvePoly α β u v y t} is the polynomial $x\mapsto h_w(x,y,t)$. The definition is
+$h_w$: \lean{curvePoly α β u v y t} is the polynomial $x\mapsto h_w(x,y,t)$, the convolution
+$p\ffc q$ of two root polynomials, here written \lean{conv n p q} and in the theorems below
+\lean{p ⊞[n] q}. The definition is
 marked \lean{noncomputable} because Lean cannot execute arithmetic on real numbers or on
 Mathlib's polynomials; this has no mathematical meaning. Four fibers have a direct
 interpretation:

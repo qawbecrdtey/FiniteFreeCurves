@@ -22,7 +22,13 @@ drift from the code unnoticed:
   `comparator_theorem`;
 * `status.axioms` contains the axioms of every main result;
 * every declaration under `alignment` is declared in one of its `module`s, and every name in the
-  Lean column of the book's statement map (the two tables of Appendix A) is under `alignment`.
+  Lean column of the book's statement map (the two tables of Appendix A) is under `alignment`;
+* `comparator/Challenge.lean`, which restates the definitions its statements use, does so by an
+  exact copy of `FiniteFreeCurves/Vocabulary.lean`: the same import lines, all from Mathlib, and
+  between its `BEGIN` and `END` lines that module's text from `@[expose] public section` on.
+  Comparator accepts the challenge only if each definition is the same declaration as the
+  library's, term for term, and only the same text in the same module context guarantees that
+  (`comparator/README.md`); `lake comparator` takes minutes, this check a millisecond.
 
 With `--lean` every declaration named anywhere in the file is also resolved by Lean itself
 (`lake env lean` on a generated file importing the five libraries, so it needs an up-to-date
@@ -51,6 +57,11 @@ SCHEMA_FILE = ROOT / "tools" / "formalization-yaml" / "v0.4.schema.json"
 STATEMENT_MAP = [ROOT / "papers" / "chapter-A" / "section-1" / "subsection-1.tex",
                  ROOT / "papers" / "chapter-A" / "section-2" / "subsection-1.tex"]
 SOLUTION = ROOT / "comparator" / "Solution.lean"
+CHALLENGE = ROOT / "comparator" / "Challenge.lean"
+VOCABULARY = ROOT / "FiniteFreeCurves" / "Vocabulary.lean"
+# The lines around the copy of the vocabulary in the challenge, matched at the start of a line.
+COPY_BEGIN, COPY_END, COPY_FROM = "-- BEGIN:", "-- END", "@[expose] public section"
+IMPORT = re.compile(r"(?:(?:public|private|meta)\s+)*import\s+(\S+)")
 # `sorry` there is the challenge, not an open proof obligation.
 SORRY_EXEMPT = {"comparator/Challenge.lean"}
 LIBRARIES = ["FiniteFreeCurves", "HeltonVinnikov", "Walsh", "Fujie", "ToMathlib"]
@@ -340,6 +351,42 @@ def check_alignment(data):
                      f"which is not under alignment")
 
 
+def check_challenge_copy():
+    """`comparator/Challenge.lean` copies `FiniteFreeCurves/Vocabulary.lean` exactly."""
+    vocabulary = VOCABULARY.read_text(encoding="utf-8").split("\n")
+    challenge = CHALLENGE.read_text(encoding="utf-8").split("\n")
+    imports = [line for line in vocabulary if IMPORT.match(line)]
+    if imports != [line for line in challenge if IMPORT.match(line)]:
+        fail("comparator/Challenge.lean: its import lines are not those of "
+             "FiniteFreeCurves/Vocabulary.lean")
+    for line in imports:
+        if not IMPORT.match(line).group(1).startswith("Mathlib."):
+            fail(f"FiniteFreeCurves/Vocabulary.lean: `{line}` is not a Mathlib module, "
+                 f"so the challenge cannot import it")
+    begins = [i for i, line in enumerate(challenge) if line.startswith(COPY_BEGIN)]
+    ends = [i for i, line in enumerate(challenge) if line.startswith(COPY_END)]
+    if len(begins) != 1 or len(ends) != 1 or ends[0] < begins[0]:
+        fail(f"comparator/Challenge.lean: expected one `{COPY_BEGIN}` line, then one `{COPY_END}` "
+             f"line, around the copy of FiniteFreeCurves/Vocabulary.lean")
+        return
+    if COPY_FROM not in vocabulary:
+        fail(f"FiniteFreeCurves/Vocabulary.lean: no `{COPY_FROM}` line to copy from")
+        return
+    start = begins[0] + 1
+    while challenge[start].startswith("--"):  # the rest of the `BEGIN` comment
+        start += 1
+    copy = challenge[start:ends[0]]
+    original = vocabulary[vocabulary.index(COPY_FROM):]
+    while original and original[-1] == "":
+        original.pop()
+    if copy != original:
+        first = next((i for i, (a, b) in enumerate(zip(copy, original)) if a != b),
+                     min(len(copy), len(original)))
+        fail(f"comparator/Challenge.lean: line {start + first + 1} is not the copy of line "
+             f"{vocabulary.index(COPY_FROM) + first + 1} of FiniteFreeCurves/Vocabulary.lean; "
+             f"copy the module from `{COPY_FROM}` on between the `BEGIN` and `END` lines")
+
+
 def check_in_lean(data):
     status = data.get("status") or {}
     results = status.get("main_results") or []
@@ -418,6 +465,7 @@ def main():
     check_sorry(data)
     check_main_results(data)
     check_alignment(data)
+    check_challenge_copy()
     checked_in_lean = check_in_lean(data) if args.lean else None
     for message in failures:
         print(f"formalization.yaml: {message}")

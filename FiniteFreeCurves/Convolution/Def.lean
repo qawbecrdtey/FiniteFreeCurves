@@ -1,11 +1,6 @@
 module
 
-public import Mathlib.Algebra.Polynomial.Degree.Lemmas
-public import Mathlib.Algebra.Polynomial.Derivative
-public import Mathlib.LinearAlgebra.BilinearMap
-
-import Mathlib.Algebra.Polynomial.Eval.SMul
-import Mathlib.Tactic.FieldSimp
+public import FiniteFreeCurves.Vocabulary
 
 @[expose] public section
 
@@ -35,6 +30,10 @@ from which translation covariance (`Convolution/Covariance.lean`) and the polari
 identity behind Walsh's theorem follow.
 
 Notation: `p ⊞[n] q` is `conv n p q`, scoped to `FiniteFree`.
+
+The definitions of `convWeight` and `conv` are made in `FiniteFreeCurves/Vocabulary.lean`, with
+every other definition that a headline statement of `comparator/` mentions (that module says why);
+this file develops them.
 -/
 
 open Polynomial Finset
@@ -46,17 +45,7 @@ section Field
 
 variable (K : Type*) [Field K]
 
-/-- The weight `(n-i)! (n-j)! / (n! (n-i-j)!)` of the coefficient formula (paper eq. (20)), as an
-element of the coefficient field `K`. -/
-def convWeight (n i j : ℕ) : K :=
-  ((n - i).factorial * (n - j).factorial : K) / (n.factorial * (n - (i + j)).factorial)
-
 variable {K}
-
-/-- Finite free additive convolution of degree `n`, by the coefficient formula (paper eq. (20)). -/
-noncomputable def conv (n : ℕ) (p q : K[X]) : K[X] :=
-  ∑ k ∈ range (n + 1), ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal k,
-    (convWeight K n ij.1 ij.2 * p.coeff (n - ij.1) * q.coeff (n - ij.2)) • X ^ (n - k)
 
 @[inherit_doc] scoped notation:70 p:71 " ⊞[" n "] " q:71 => conv n p q
 
