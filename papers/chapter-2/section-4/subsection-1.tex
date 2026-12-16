@@ -59,10 +59,10 @@ modules import the polynomial modules, the curve modules import the root map, an
 
 \paragraph{The vocabulary module.}
 One module stands outside these directories, at the bottom of the import graph:
-\file{FiniteFreeCurves/Vocabulary.lean}. It makes the twenty-eight definitions that the sixteen
+\file{FiniteFreeCurves/Vocabulary.lean}. It makes the twenty-nine definitions that the twenty-one
 headline theorems of \cref{ssec:lean-comparator} mention, from \decl{RealRooted} and
-\decl{rootPoly} through $\ffc$, the score and the root map to \decl{defect} and
-\decl{collisionLocus}, and nothing else. Each of them is developed in the module of its subject,
+\decl{rootPoly} through $\ffc$, the score and the root map to \decl{defect}, the local equation
+\decl{IsLocalEquation} and \decl{collisionLocus}, and nothing else. Each of them is developed in the module of its subject,
 which imports the vocabulary: \file{FiniteFreeCurves/Convolution/Def.lean} proves the algebra of
 $\ffc$, \file{FiniteFreeCurves/Score/RootMap.lean} the smoothness of the root map, and so on, and
 the chapters of this book present each definition with its subject. Keeping the definitions

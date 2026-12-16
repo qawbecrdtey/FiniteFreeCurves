@@ -240,6 +240,14 @@ status:
       comparator_config: "comparator.json"
       comparator_theorem: "Comparator.theorem_1_2_eq_11"
       literature_dependencies: []
+    - result: "Paper Theorem 1.2, with the split locus: h_w splits exactly when w lies in L_{α,β}"
+      declaration: "FiniteFree.splitsIntoLines_curvePoly_iff_mem_splitLocus"
+      file: "FiniteFreeCurves/Curve/Split.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      comparator_theorem: "Comparator.theorem_1_2_mem_splitLocus"
+      literature_dependencies: []
     - result: "Paper Theorem 1.2, eq. (12): the split locus is three-dimensional"
       declaration: "FiniteFree.finrank_splitLocus"
       file: "FiniteFreeCurves/Curve/Split.lean"
@@ -247,6 +255,22 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       comparator_theorem: "Comparator.theorem_1_2_eq_12"
+      literature_dependencies: []
+    - result: "Paper Corollary 1.3, the bound: the Jacobian of the root map is a contraction on centered directions"
+      declaration: "FiniteFree.sum_sq_jacobian_le"
+      file: "FiniteFreeCurves/Curve/Stam.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      comparator_theorem: "Comparator.corollary_1_3_contraction"
+      literature_dependencies: []
+    - result: "Paper Corollary 1.3, the bound attained: the radial direction is norm-preserving (eqs. (47)–(48))"
+      declaration: "FiniteFree.sum_sq_jacobian_balance"
+      file: "FiniteFreeCurves/Curve/SingularDirection.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      comparator_theorem: "Comparator.corollary_1_3_radial"
       literature_dependencies: []
     - result: "Paper Corollary 1.3, eq. (13): the unit singular direction"
       declaration: "FiniteFree.sum_sq_jacobian_eq_iff"
@@ -287,6 +311,22 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       comparator_theorem: "Comparator.theorem_1_5_agree"
+      literature_dependencies: []
+    - result: "Paper Theorem 1.6 (Theorem 7.1): real singular points are ordinary, with totally real tangent cones"
+      declaration: "FiniteFree.homogeneousComponent_localEq"
+      file: "FiniteFreeCurves/Geometry/Singularities.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      comparator_theorem: "Comparator.theorem_1_6_ordinary"
+      literature_dependencies: []
+    - result: "Paper Theorem 1.6 (Theorem 7.1), the converse: no constant or linear part means a repeated root"
+      declaration: "FiniteFree.two_le_rootMultiplicity_of_homogeneousComponent"
+      file: "FiniteFreeCurves/Geometry/Singularities.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      comparator_theorem: "Comparator.theorem_1_6_ordinary_converse"
       literature_dependencies: []
     - result: "Paper Theorem 1.6: the real singularities lie in at most one fiber"
       declaration: "FiniteFree.eq_of_two_le_rootMultiplicity"
@@ -338,7 +378,7 @@ automation:
         available Mathlib API and wrote a specification, then parallel worker subagents each
         implemented their own modules. Whole-project `/code-review` passes with `--fix` ran
         after chapters and milestones. Comparator (leanprover/comparator; since Lean 4.35.0 built
-        into Lake as `lake comparator`) checks the sixteen headline results.
+        into Lake as `lake comparator`) checks the twenty-one headline results.
       cost:
         wall_time: "89 days (2026-09-12 to 2026-12-09), in 33 recorded sessions"
         hardware: "one local Linux machine for the Lean builds; models through Claude Code"
@@ -386,9 +426,11 @@ fidelity:
     Hanselka's algebraic route, and Hanselka's Theorem 4.1 by an incidence dimension count
     instead of the Jacobian. Hanselka's "real prime" is formalized as "-1 is not a square in the
     residue field". Paper Remark 1.4 has no declaration; it is why the equality theorems carry
-    injectivity hypotheses, and `FiniteFree.conv_X_pow` is its computation. Headline results are
-    checked by Comparator, which certifies statements and axioms but not the definitions they
-    mention; those are justified against the paper in the book. All of those definitions are
+    injectivity hypotheses, and `FiniteFree.conv_X_pow` is its computation. The headline results
+    (every `main_results` entry with a `comparator_theorem`: the three external theorems and every
+    declaration of the README's results table) are checked by Comparator, which certifies
+    statements and axioms but not the definitions they mention; those are justified against the
+    paper in the book. Other declarations are checked by the kernel and `lake check` only. All of those definitions are
     made in one module, `FiniteFreeCurves/Vocabulary.lean`, which the challenge copies verbatim.
 
 review:
@@ -398,7 +440,7 @@ review:
     Whole-project code reviews by Claude Code's `/code-review` (high and extra-high effort, with
     `--fix`) after chapters and milestones, recorded in `records/`; every review now also runs
     `tools/check-formalization-yaml.py --lean` (CLAUDE.md). Comparator
-    (`comparator.json`) checks that the sixteen headline statements in
+    (`comparator.json`) checks that the twenty-one headline statements in
     `comparator/Challenge.lean` are proved in `comparator/Solution.lean` with only `propext`,
     `Classical.choice` and `Quot.sound`, that the definitions they mention, which the challenge
     restates by copying `FiniteFreeCurves/Vocabulary.lean` and importing only Mathlib, are the

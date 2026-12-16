@@ -18,14 +18,14 @@ without new evidence). `Convolution/` is in `.claude/mathematics.md`; Helton–V
 `.claude/rules/helton-vinnikov/`. Chapter numbers are the current book's; "the book" in the notes
 below is the previous edition (`papers/old/`), whose plans they record.
 
-**Where the definitions are.** The 28 definitions the headline statements mention (`RealRooted`,
-`SimpleRooted`, `rootPoly`, `sortedRoots`, `convWeight`, `conv`, `score`, `fisherInfo`,
-`invFisher`, `gapDisc`, `entropyPower`, `heatOp`, `heatPoly`, `rootMap`, `jacobian`,
-`separatelyCentered`, `IsMonicTernaryForm`, `SplitsIntoLines`, `Represents`, `RepresentsOver`,
-`curvePoly`, `offDiagEnergy`, `defect`, `splitLocus`, `IsHermiteRoots`, `coordFun`,
-`coordSubspace`, `collisionLocus`) are *made* in `FiniteFreeCurves/Vocabulary.lean`, copied
-verbatim into the Comparator challenge (`.claude/comparator.md`); the notes below name each in
-the module that *develops* it.
+**Where the definitions are.** The 29 definitions the headline statements mention (`RealRooted`,
+`SimpleRooted`, `rootPoly`, `sortedRoots`, `convWeight`, `conv`, `score`, `fisherInfo`, `invFisher`,
+`gapDisc`, `entropyPower`, `heatOp`, `heatPoly`, `rootMap`, `jacobian`, `separatelyCentered`,
+`IsMonicTernaryForm`, `SplitsIntoLines`, `Represents`, `RepresentsOver`, `curvePoly`,
+`offDiagEnergy`, `defect`, `splitLocus`, `IsHermiteRoots`, `IsLocalEquation`, `coordFun`,
+`coordSubspace`, `collisionLocus`) are *made* in `FiniteFreeCurves/Vocabulary.lean`, copied verbatim
+into the Comparator challenge (`.claude/comparator.md`); the notes below name each in the module
+that *develops* it.
 
 ## Walsh (`Walsh/`, book ch. 5; `records/20260914_055709`)
 `FiniteFree.RealRooted.conv (hp : RealRooted p) (hq : RealRooted q) (hpn : p.natDegree = n)
@@ -134,7 +134,7 @@ is unused; indices matched by rank, `sortedRoots_mk_eq`). No `CollisionData`: `c
 `Even (collisionPairs γ)` gives both `|ε|^M` and `ε^M`. Eq. (80)'s cluster form is not stated.
 
 ## `Geometry/` (book ch. 16; `records/20260921_043053`)
-`LocalEquation.lean` (`IsLocalEquation h x₀ y₀ G`, `homogeneousComponent_eq_of_tendsto`,
+`LocalEquation.lean` (develops `IsLocalEquation h x₀ y₀ G`: `homogeneousComponent_eq_of_tendsto`,
 `coeff_taylor`), `Singularities.lean` (Thm. 7.1), `Arrangement.lean` (Thm. 7.2, Ex. 7.3),
 `Covering.lean` (§7.2), `Discriminant.lean` (Cor. 7.7's core), `EntropyCriterion.lean` (eqs.
 (93)–(97), Cor. 7.8). All of it is chapter 10 through `curvePoly_sub_smul` (chart `t = 1`); the

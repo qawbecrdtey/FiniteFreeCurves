@@ -57,7 +57,7 @@ The challenge must be readable, and judged, without the library: the
 [Palomar](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) registry of
 Lean proofs admits only Lean core, Mathlib, Tau Ceti and CSLib in a challenge's transitive import
 closure ("No other project-specific source may occur in the Challenge's transitive import
-closure"). So `Challenge.lean` imports only Mathlib and restates the 28 definitions its
+closure"). So `Challenge.lean` imports only Mathlib and restates the 29 definitions its
 statements mention.
 
 Point 1 then compares each restated definition with the library's **as a term** — Lake's
@@ -114,7 +114,7 @@ minutes.
 |---|---|
 | `Challenge.lean` | a verbatim copy of `FiniteFreeCurves/Vocabulary.lean` (the definitions; imports Mathlib only), then the statements, each `:= sorry`. The trusted half: this is what the repository claims |
 | `Solution.lean` | the same statements, each proved by one application of the library |
-| `../comparator.json` | the config, at the repository root where `lake comparator` looks for it: the sixteen headline results; permits `propext`, `Quot.sound`, `Classical.choice` |
+| `../comparator.json` | the config, at the repository root where `lake comparator` looks for it: the twenty-one headline results; permits `propext`, `Quot.sound`, `Classical.choice` |
 | `bwrap-compat.sh` | a `bwrap` for systems without `/run/user` (see *Running*) |
 | `../tools/comparator-mismatches.sh`, `.lean` | every constant on which a run fails, not only the first |
 
@@ -125,12 +125,18 @@ plain `lake build` should stay free of `sorry` warnings, the package itself havi
 
 ## The config
 
-`comparator.json` names the sixteen results the repository's `README.md` advertises as proved:
-Walsh's theorem, Fujie's atom theorem, the Hermitian Helton–Vinnikov theorem, paper Theorem 1.1
-(eq. (9) in both its Hermitian and its real symmetric form, (10), (34)), Theorem 1.2 (eqs. (11),
-(12)), Corollary 1.3, Corollary 3.2, Theorem 1.5 (both halves and their agreement) and
-Theorem 1.6 (one fiber, and eq. (16)). Its permitted axioms are Lean's three standard ones, so a
-run that succeeds *is* the claim that none of these rests on anything else.
+`comparator.json` names twenty-one results: Walsh's theorem, Fujie's atom theorem and the
+Hermitian Helton–Vinnikov theorem, and one theorem for each Lean declaration of the results table
+of the repository's `README.md`, whose last column gives its name. These are paper Theorem 1.1
+(eq. (9) in both its Hermitian and its real symmetric form, (10), (34)), Theorem 1.2 (eq. (11);
+the split locus as the set of splitting velocities, and its dimension, eq. (12)), Corollary 1.3
+(the contraction bound, its attainment at the radial direction, and the simplicity of the
+singular value one, eq. (13)), Corollary 3.2, Theorem 1.5 (both halves and their agreement) and
+Theorem 1.6 (the ordinary singularities and their converse, the single fiber, and eq. (16)). Its
+permitted axioms are Lean's three standard ones, so a run that succeeds *is* the claim that none
+of these rests on anything else. Every other declaration the `README.md` names is a result of the
+wider development: `lake check` replays it through the kernel and audits its axioms, but no
+challenge states it.
 
 Until G7 of `records/20260922_013530` there was a second configuration,
 `config-assumption.json`, holding `theorem_1_1_eq_9_symmetric` alone — paper eq. (9) with a
@@ -145,12 +151,12 @@ cannot be added to `comparator.json` without making the run fail, which is the i
 ## Running
 
 ```sh
-lake comparator              # the sixteen headline results
+lake comparator              # the twenty-one headline results
 lake comparator --paranoid   # and five more checkers
 ```
 
 from the repository root, where Lake finds `comparator.json`; about six minutes, and twenty
-with `--paranoid`, under which all six checkers accept the closure of the sixteen proofs (91 297
+with `--paranoid`, under which all six checkers accept the closure of the twenty-one proofs (91 486
 declarations, as `lean4lean` counts them). A run builds `Challenge` and `Solution` in the sandbox, exports each, compares,
 audits the axioms and replays the closure through the kernel(s); `Your solution is okay!` and
 exit status 0 mean all three checks passed. Exit status 1 is a rejection (statement mismatch,

@@ -20,7 +20,10 @@ recentred at the point.
 `G(X, Y) = h(x₀ + X, y₀ + Y, 1)`. It is a predicate rather than a definition, because the
 construction from `IsMonicTernaryForm` chooses homogeneous witnesses for the coefficients while
 the polynomial itself does not depend on the choice: `IsMonicTernaryForm.exists_isLocalEquation`
-produces one and `IsLocalEquation.unique` says there is only one.
+produces one and `IsLocalEquation.unique` says there is only one. Paper Theorem 7.1 is a
+headline statement of `comparator/Challenge.lean`, so the predicate is made in
+`FiniteFreeCurves/Vocabulary.lean`, with the other definitions those statements mention, and
+developed here.
 
 ## Reading the tangent cone
 
@@ -51,11 +54,6 @@ open Polynomial Filter Topology
 namespace FiniteFree
 
 variable {n : ℕ} {h : ℝ → ℝ → ℝ[X]} {G : MvPolynomial (Fin 2) ℝ} {x₀ y₀ : ℝ}
-
-/-- `G` is *the* local equation of the family `h` at the point `(x₀, y₀)` of the chart `t = 1`:
-`G(X, Y) = h(x₀ + X, y₀ + Y, 1)`. -/
-def IsLocalEquation (h : ℝ → ℝ → ℝ[X]) (x₀ y₀ : ℝ) (G : MvPolynomial (Fin 2) ℝ) : Prop :=
-  ∀ X Y : ℝ, MvPolynomial.eval ![X, Y] G = (h (y₀ + Y) 1).eval (x₀ + X)
 
 /-! ### Existence and uniqueness -/
 

@@ -19,8 +19,11 @@ if
 
 In Lean, $\R[X,Y]$ is \lean{MvPolynomial (Fin 2) ℝ}, the polynomials in the variables
 \lean{X 0} and \lean{X 1}, which play the roles of $X$ and $Y$; a point of $\R^2$ is a vector
-\lean{![X, Y]}, and \lean{MvPolynomial.eval} evaluates.
-\begin{leanexcerpt}{FiniteFreeCurves/Geometry/LocalEquation.lean}
+\lean{![X, Y]}, and \lean{MvPolynomial.eval} evaluates. A headline theorem mentions the
+predicate, so it is made in \file{FiniteFreeCurves/Vocabulary.lean} with the other definitions
+those theorems mention (\cref{ssec:lean-package}), and developed in
+\file{FiniteFreeCurves/Geometry/LocalEquation.lean}.
+\begin{leanexcerpt}{FiniteFreeCurves/Vocabulary.lean}
 def IsLocalEquation (h : ℝ → ℝ → ℝ[X]) (x₀ y₀ : ℝ) (G : MvPolynomial (Fin 2) ℝ) : Prop :=
   ∀ X Y : ℝ, MvPolynomial.eval ![X, Y] G = (h (y₀ + Y) 1).eval (x₀ + X)
 \end{leanexcerpt}

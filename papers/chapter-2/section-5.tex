@@ -2,7 +2,7 @@
 
 A formal proof is worth exactly as much as the chain of checks behind it. This section describes
 that chain for the present formalization: what the Lean kernel checks when the package is built
-(\cref{ssec:lean-kernel}), an independent re-check of the sixteen headline theorems
+(\cref{ssec:lean-kernel}), an independent re-check of the twenty-one headline theorems
 (\cref{ssec:lean-comparator}), the machine-readable account of the formalization and its checker
 (\cref{ssec:lean-yaml}), and, finally, what no machine checks and this book is for
 (\cref{ssec:lean-limits}). Each check can be run by the reader; the commands are given in the
@@ -36,7 +36,7 @@ text.
     (\cref{sec:lean-layout}).
   \item The package builds with no \lean{sorry} and every theorem depends only on
     \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}; Comparator re-checks the
-    sixteen headline theorems in a separate process, and in four independent kernels as well;
+    twenty-one headline theorems in a separate process, and in four independent kernels as well;
     \file{formalization.yaml} records the status and the statement map, and its checker verifies
     them against the code. What is not
     certified is that the definitions mean what the paper means: that is what the rest of this

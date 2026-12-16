@@ -11,15 +11,17 @@ public import FiniteFreeCurves.Score.Transport
 
 Paper Corollary 1.3 and equations (47), (48) (book, ch. 12). On the separately centered
 space `𝒱` the Jacobian of the root map is a contraction (`sum_sq_jacobian_le`,
-`Curve/Stam.lean`); this file says that its operator norm is exactly `1` and that the singular
-value `1` is simple, the norm-preserving directions being precisely the multiples of the
-radial direction `α° ⊕ β°`.
+`Curve/Stam.lean`); this file says that the norm-preserving directions are precisely the
+multiples of the radial direction `α° ⊕ β°`. For `n ≥ 2` that direction is nonzero, so the
+operator norm of `J|_𝒱` is exactly `1` and the singular value `1` is simple. The statements
+carry no hypothesis on `n`: for `n ≤ 1` the space `𝒱` is `{0}`, `J|_𝒱` is the zero map with no
+singular value `1`, and they hold trivially.
 
 The two halves are proved separately, and only one of them uses the matrix defect:
 
 * `jacobian_balance` (paper eq. (47)) and `sum_sq_jacobian_balance` (paper eq. (48)) say that
-  the radial direction is norm-preserving, so `1` *is* a singular value. Neither uses a
-  determinantal representation. Eq. (47) is the derivative at `t = 0` of the explicit
+  the radial direction is norm-preserving, so `1` *is* a singular value when `n ≥ 2`. Neither
+  uses a determinantal representation. Eq. (47) is the derivative at `t = 0` of the explicit
   factorization of `Curve/Split.lean` at `a = b = 0`, `c = 1`: there the output roots are
   `γᵢ + tγ°ᵢ`, that is `γ̄ + (1 + t)γ°ᵢ`, which is increasing in `i` for every `t > -1` and hence
   *is* the ordered root vector near `t = 0`; so the chain rule and `HasDerivAt.unique` identify
@@ -98,9 +100,10 @@ theorem jacobian_balance (hout : SimpleRooted (rootPoly α ⊞[n] rootPoly β)) 
     (hlin.congr_of_eventuallyEq hev)
 
 /-- Paper Corollary 1.3, first assertion: the radial direction is
-norm-preserving, so `1` is a singular value of `J|_𝒱`. It is eq. (47) above followed by
-eq. (48), which is `sum_sq_balance_sortedRoots_conv` (`Convolution/Moments.lean`) — variance
-additivity in centered form. -/
+norm-preserving. For `n ≥ 2` it is nonzero (a simple output of degree `n ≥ 2` cannot come from
+two constant root vectors), so `1` is a singular value of `J|_𝒱`; for `n ≤ 1` it is zero. It is
+eq. (47) above followed by eq. (48), which is `sum_sq_balance_sortedRoots_conv`
+(`Convolution/Moments.lean`) — variance additivity in centered form. -/
 theorem sum_sq_jacobian_balance (hout : SimpleRooted (rootPoly α ⊞[n] rootPoly β)) :
     ∑ i, jacobian α β (Fintype.balance α, Fintype.balance β) i ^ 2 =
       ∑ i, Fintype.balance α i ^ 2 + ∑ i, Fintype.balance β i ^ 2 := by
@@ -144,15 +147,15 @@ theorem splitLocus_inf_separatelyCentered (α β : Fin n → ℝ) :
 /-! ### The corollary -/
 
 /-- Paper Corollary 1.3: on the separately centered space the Jacobian
-of the root map preserves the norm exactly along the radial line — that is, the singular value
-`1` of `J|_𝒱` is simple. That `1` is the operator norm is the other two halves of the paper's
-statement, and they are Lean theorems too, in two other files: the bound is
-`sum_sq_jacobian_le` (`Curve/Stam.lean`, not imported here) and it is attained at the radial
-direction by `sum_sq_jacobian_balance` above.
+of the root map preserves the norm exactly along the radial line — that is, for `n ≥ 2`, the
+singular value `1` of `J|_𝒱` is simple. That `1` is the operator norm is the other two halves of
+the paper's statement, and they are Lean theorems too: the bound is `sum_sq_jacobian_le`
+(`Curve/Stam.lean`, not imported here), and it is attained at the radial direction by
+`sum_sq_jacobian_balance` above.
 
 Both inputs must be simple: for `β = 0` every centered `u ⊕ 0` preserves norm (paper
-Remark 1.4). No hypothesis on `n`: in degree `n ≤ 1` the space `𝒱` is `{0}` and both sides
-hold. -/
+Remark 1.4). The equivalence needs no hypothesis on `n`: in degree `n ≤ 1` the space `𝒱` is
+`{0}` and both sides hold, but there `J|_𝒱` is the zero map, with no singular value `1`. -/
 theorem sum_sq_jacobian_eq_iff (hα : Function.Injective α) (hβ : Function.Injective β)
     {u v : Fin n → ℝ} (hw : (u, v) ∈ separatelyCentered n) :
     ∑ i, jacobian α β (u, v) i ^ 2 = ∑ i, u i ^ 2 + ∑ i, v i ^ 2 ↔

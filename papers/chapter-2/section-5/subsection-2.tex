@@ -5,14 +5,14 @@ process that compiled the library, and they certify the theorems in whatever for
 states them. Two questions remain that a skeptical reader may ask. Are the theorems that the
 repository advertises exactly the theorems proved, and not slightly different ones? And is the
 verdict independent of the program that produced it? The directory \file{comparator/} answers
-both, for the sixteen headline results, with Comparator, a checker written by the Lean Focused
+both, for the twenty-one headline results, with Comparator, a checker written by the Lean Focused
 Research Organization to judge proofs submitted to competitions, where the submitter is not
 trusted. Comparator is part of Lake, Lean's build tool, as the command \lean{lake comparator}.
 
 Comparator works with two Lean files. The \emph{challenge}, \file{comparator/Challenge.lean},
 states the theorems, each with \lean{sorry} as its proof: it is the claim. It imports nothing but
 Mathlib, so that it can be read and judged without the library, and therefore restates the
-twenty-eight definitions its statements use. The \emph{solution},
+twenty-nine definitions its statements use. The \emph{solution},
 \file{comparator/Solution.lean}, states the same theorems again, character for character, and
 proves each of them by a single application of a theorem of the library. For the Stam inequality
 the challenge is
@@ -30,7 +30,7 @@ theorem corollary_3_2 {n : ℕ} (α β : Fin n → ℝ) :
   FiniteFree.stam α β
 \end{leanexcerpt}
 The statements use full names, such as \lean{FiniteFree.invFisher}, so that nothing depends on
-which namespaces are open. The file \file{comparator.json} lists the sixteen theorems and
+which namespaces are open. The file \file{comparator.json} lists the twenty-one theorems and
 the axioms that their proofs may use --- \lean{propext}, \lean{Quot.sound} and
 \lean{Classical.choice}, and nothing else. For every theorem in the list, a run of Comparator
 checks that
@@ -52,23 +52,27 @@ repository by
   \lean{lake comparator}
 \end{center}
 which builds the two files, exports them, compares them and replays the proofs; it reports
-\emph{Your solution is okay!} when all three checks pass for all sixteen theorems. The build and
+\emph{Your solution is okay!} when all three checks pass for all twenty-one theorems. The build and
 the export run in a sandbox (the program \lean{bwrap}), which hides the home directories and
 the network from the code being checked. With the option \lean{--paranoid} the proofs are replayed
 as well by five further checkers that ship with Lean: a hardened build of Lean's own checker
 (\lean{leanchecker-paranoid}, the same kernel code on a memory allocator that guards against
 corruption) and four independent implementations of its type theory (\lean{lean4lean},
 \lean{nanoda}, \lean{con-leche} and \lean{con-ron}), so that a bug in Lean's kernel alone cannot
-make a proof pass. The sixteen theorems pass this check too: all six checkers accept the
-91\,297 declarations of their proofs' closure.
+make a proof pass. The twenty-one theorems pass this check too: all six checkers accept the
+91\,486 declarations of their proofs' closure.
 
-\Cref{tab:lean-comparator} lists the sixteen theorems: the three external theorems (the
+\Cref{tab:lean-comparator} lists the twenty-one theorems: the three external theorems (the
 Helton--Vinnikov theorem in its Hermitian form; the real symmetric form enters through
 eq.~(9)), and the headline results of the paper, Theorems~1.1, 1.2, 1.5 and 1.6 and
-Corollaries~1.3 and~3.2.
+Corollaries~1.3 and~3.2, each with every assertion that the library states as a theorem of its
+own: for Corollary~1.3 the bound, its attainment and the simplicity of the singular value~$1$,
+for Theorem~1.6 the ordinary singularities and their converse, the single fiber and the
+arrangement. Every other theorem of the library is checked by the kernel when the package is
+built, and by \lean{lake check} (\cref{ssec:lean-kernel}), but no challenge states it.
 
 \begin{longtable}{@{}p{5.2cm}p{6.9cm}p{2.8cm}@{}}
-\caption{The sixteen theorems checked by Comparator (names in the namespace
+\caption{The twenty-one theorems checked by Comparator (names in the namespace
 \texttt{Comparator}).}\label{tab:lean-comparator}\\
 \toprule
 Theorem & Statement & In this book \\
@@ -91,10 +95,16 @@ Theorem & Statement & In this book \\
   \cref{thm:defect-zero} \\
 \lean{theorem_1_2_eq_11} & \paper{Theorem 1.2}, eq.~(11), the split classification &
   \cref{thm:split} \\
+\lean{theorem_1_2_mem_splitLocus} & \paper{Theorem 1.2}, $h_w$ splits iff $w\in\Lsplit$ &
+  \cref{thm:split} \\
 \lean{theorem_1_2_eq_12} & \paper{Theorem 1.2}, eq.~(12), $\dim\Lsplit=3$ &
   \cref{prop:split-dim} \\
-\lean{corollary_1_3_eq_13} & \paper{Corollary 1.3}, the unit singular direction &
-  \cref{cor:split-singular} \\
+\lean{corollary_1_3_contraction} & \paper{Corollary 1.3}, $J$ is a contraction on $\Vsp$ &
+  \cref{cor:defect-stam} \\
+\lean{corollary_1_3_radial} & \paper{Corollary 1.3}, the radial direction keeps its norm &
+  \cref{prop:split-radial} \\
+\lean{corollary_1_3_eq_13} & \paper{Corollary 1.3}, eq.~(13), the singular value $1$ is
+  simple & \cref{cor:split-singular} \\
 \lean{corollary_3_2} & \paper{Corollary 3.2}, the Stam inequality & \cref{thm:stam} \\
 \lean{theorem_1_5_stam} & \paper{Theorem 1.5}, equality in the Stam inequality &
   \cref{thm:equality-stam} \\
@@ -102,6 +112,10 @@ Theorem & Statement & In this book \\
   inequality & \cref{thm:equality-epi} \\
 \lean{theorem_1_5_agree} & \paper{Theorem 1.5}, the two equality cases agree &
   \cref{thm:equality-main} \\
+\lean{theorem_1_6_ordinary} & \paper{Theorem 1.6}, the real singularities are ordinary &
+  \cref{thm:geometry-ordinary} \\
+\lean{theorem_1_6_ordinary_converse} & \paper{Theorem 1.6}, the converse: no other real
+  singularities & \cref{thm:geometry-ordinary} \\
 \lean{theorem_1_6_one_fiber} & \paper{Theorem 1.6}, the real singularities lie in one fiber &
   \cref{thm:geometry-ordinary} \\
 \lean{theorem_1_6_eq_16} & \paper{Theorem 1.6}, eq.~(16), the collision arrangement &
@@ -121,7 +135,7 @@ imports. A restatement passes the first point only if it elaborates exactly as t
 definition does: the same text, with the same imports, in a module of the same shape. This is what
 the vocabulary module of \cref{ssec:lean-package} is for. The challenge consists of the
 vocabulary's import lines, its text copied verbatim between a line beginning
-\lean{-- BEGIN} and a line beginning \lean{-- END}, and the sixteen theorems; the checker of
+\lean{-- BEGIN} and a line beginning \lean{-- END}, and the twenty-one theorems; the checker of
 \cref{ssec:lean-yaml} verifies that the copy is exact. When a run fails at the first point,
 Comparator names the first declaration that differs, and the script
 \file{tools/comparator-mismatches.sh} lists all of them.

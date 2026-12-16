@@ -12,7 +12,7 @@ replayed from a text export — `leanchecker` in another, sandboxed process that
 kernels (`lean4lean`, `nanoda`, `con-leche`, `con-ron`) and `leanchecker-paranoid`, which is
 `leanchecker` on a hardened allocator, not an independent kernel.
 
-`comparator.json` (at the root) holds the sixteen headline results and permits only `propext`,
+`comparator.json` (at the root) holds the twenty-one headline results and permits only `propext`,
 `Quot.sound`, `Classical.choice`. **A theorem whose proof reaches `sorryAx` never goes in
 `comparator.json`**: if the package acquires a documented stub again, a statement resting on it gets
 a config of its own permitting `sorryAx` (as `config-assumption.json` did until G7 of

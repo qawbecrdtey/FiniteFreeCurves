@@ -17,7 +17,8 @@ polynomial `P_α` and the sorted roots, the finite free convolution `⊞[n]` and
 forms, their splitting and their determinantal representations, the curve polynomial `h_w`, the
 root map and its Jacobian, the defect and the off-diagonal energy, the split locus, the separately
 centered space, the score, Fisher information and entropy power, the heat operator and the
-Hermite polynomials, and the collision locus with its coordinate subspaces. Each is developed in
+Hermite polynomials, the local equation of a ternary family at a point of the chart `t = 1`, and
+the collision locus with its coordinate subspaces. Each is developed in
 the module of its subject (`Polynomial/RealRooted.lean`, `Convolution/Def.lean`,
 `Curve/TernaryForm.lean`, `Score/Information.lean`, …), which imports this one; the book explains
 each in the chapter of that subject.
@@ -214,6 +215,13 @@ noncomputable def splitLocus {n : ℕ} (α β : Fin n → ℝ) : Submodule ℝ (
 /-- `α` is, up to translation, the root vector of the Hermite polynomial `H_{n,τ}`. -/
 def IsHermiteRoots {n : ℕ} (α : Fin n → ℝ) (τ : ℝ) : Prop :=
   ∃ m : ℝ, rootPoly α = taylor m (heatPoly n τ)
+
+/-! ### The local equation at a point (book, ch. 16) -/
+
+/-- `G` is *the* local equation of the family `h` at the point `(x₀, y₀)` of the chart `t = 1`:
+`G(X, Y) = h(x₀ + X, y₀ + Y, 1)`. -/
+def IsLocalEquation (h : ℝ → ℝ → ℝ[X]) (x₀ y₀ : ℝ) (G : MvPolynomial (Fin 2) ℝ) : Prop :=
+  ∀ X Y : ℝ, MvPolynomial.eval ![X, Y] G = (h (y₀ + Y) 1).eval (x₀ + X)
 
 /-! ### The collision arrangement (book, ch. 16) -/
 

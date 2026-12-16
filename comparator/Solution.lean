@@ -92,14 +92,48 @@ theorem theorem_1_2_eq_11 {n : ℕ} {α β : Fin n → ℝ} (hα : Function.Inje
         v = b • 1 + c • Fintype.balance β :=
   FiniteFree.splitsIntoLines_curvePoly_iff hα hβ u v
 
+/-- **Paper Theorem 1.2**, with the split locus: the velocities whose curve splits into lines
+are exactly the split locus `L_{α,β} = span{1 ⊕ 0, 0 ⊕ 1, α° ⊕ β°}`. -/
+theorem theorem_1_2_mem_splitLocus {n : ℕ} {α β : Fin n → ℝ} (hα : Function.Injective α)
+    (hβ : Function.Injective β) (u v : Fin n → ℝ) :
+    FiniteFree.SplitsIntoLines n (FiniteFree.curvePoly α β u v) ↔
+      (u, v) ∈ FiniteFree.splitLocus α β :=
+  FiniteFree.splitsIntoLines_curvePoly_iff_mem_splitLocus hα hβ u v
+
 /-- **Paper Theorem 1.2, eq. (12)**: the split locus is three-dimensional. -/
 theorem theorem_1_2_eq_12 {n : ℕ} {α : Fin n → ℝ} (hn : 2 ≤ n) (hα : Function.Injective α)
     (β : Fin n → ℝ) : Module.finrank ℝ (FiniteFree.splitLocus α β) = 3 :=
   FiniteFree.finrank_splitLocus hn hα β
 
-/-- **Paper Corollary 1.3, eq. (13)**: on separately centered directions the Jacobian of the
-root map has operator norm one, and the singular value one is simple, its eigendirection being
-the radial one. -/
+/-- **Paper Corollary 1.3**, the bound: when the output is simple, the Jacobian of the root map
+does not increase the Euclidean norm of a direction whose first half is centered, in particular
+of a separately centered one. -/
+theorem corollary_1_3_contraction {n : ℕ} {α β u v : Fin n → ℝ}
+    (hout : FiniteFree.SimpleRooted
+      (FiniteFree.conv n (FiniteFree.rootPoly α) (FiniteFree.rootPoly β)))
+    (hu : ∑ i, u i = 0) :
+    ∑ i, FiniteFree.jacobian α β (u, v) i ^ 2 ≤ ∑ i, u i ^ 2 + ∑ i, v i ^ 2 :=
+  FiniteFree.sum_sq_jacobian_le hout hu
+
+/-- **Paper Corollary 1.3**, the bound attained (paper eqs. (47)–(48)): when the output is
+simple, the Jacobian of the root map preserves the Euclidean norm of the radial direction
+`α° ⊕ β°`, which is separately centered. For `n ≥ 2` that direction is nonzero, the output being
+simple; for `n ≤ 1` it is zero. -/
+theorem corollary_1_3_radial {n : ℕ} {α β : Fin n → ℝ}
+    (hout : FiniteFree.SimpleRooted
+      (FiniteFree.conv n (FiniteFree.rootPoly α) (FiniteFree.rootPoly β))) :
+    ∑ i, FiniteFree.jacobian α β (Fintype.balance α, Fintype.balance β) i ^ 2 =
+      ∑ i, Fintype.balance α i ^ 2 + ∑ i, Fintype.balance β i ^ 2 :=
+  FiniteFree.sum_sq_jacobian_balance hout
+
+/-- **Paper Corollary 1.3, eq. (13)**, in norm-equality form: for simple inputs, a separately
+centered direction keeps its Euclidean norm under the Jacobian of the root map exactly when it
+is a multiple of the radial direction `α° ⊕ β°`. The equivalence holds in every degree. For
+`n ≥ 2`, where the radial direction is nonzero, it says, together with
+`corollary_1_3_contraction` and `corollary_1_3_radial`, that the restriction of the Jacobian to
+the separately centered directions has operator norm one and that its singular value one is
+simple, with the radial direction as its singular direction. For `n ≤ 1` the separately centered
+space is zero: the restriction is the zero map, and both sides of the equivalence hold. -/
 theorem corollary_1_3_eq_13 {n : ℕ} {α β : Fin n → ℝ} (hα : Function.Injective α)
     (hβ : Function.Injective β) {u v : Fin n → ℝ}
     (hw : (u, v) ∈ FiniteFree.separatelyCentered n) :
@@ -140,6 +174,38 @@ theorem theorem_1_5_agree {n : ℕ} {α β : Fin n → ℝ} (hn : 2 ≤ n) (hα 
       FiniteFree.entropyPower (FiniteFree.rootMap α β) =
         FiniteFree.entropyPower α + FiniteFree.entropyPower β :=
   FiniteFree.invFisher_eq_iff_entropyPower_eq hn hα hβ
+
+/-- **Paper Theorem 1.6** (Theorem 7.1): every real singular point of the finite free curve is
+an ordinary multiple point with a totally real tangent cone. At a root `x₀` of multiplicity
+`r ≥ 2` of the fiber over `[-c : 1]`, the local equation `G` of the curve at `(x₀, -c)` has no
+homogeneous component below degree `r`, and its degree-`r` component, the tangent cone, is a
+nonzero constant times a product of `r` pairwise distinct real linear forms `X - ζ_ℓ Y`. -/
+theorem theorem_1_6_ordinary {n : ℕ} {α β u v : Fin n → ℝ} (hα : Function.Injective α)
+    (hβ : Function.Injective β) {c x₀ : ℝ} {G : MvPolynomial (Fin 2) ℝ}
+    (hG : FiniteFree.IsLocalEquation (FiniteFree.curvePoly α β u v) x₀ (-c) G)
+    (hr : 2 ≤ Polynomial.rootMultiplicity x₀ (FiniteFree.curvePoly α β u v (-c) 1)) :
+    (∀ d < Polynomial.rootMultiplicity x₀ (FiniteFree.curvePoly α β u v (-c) 1),
+        MvPolynomial.homogeneousComponent d G = 0) ∧
+      ∃ κ : ℝ, κ ≠ 0 ∧
+        ∃ ζ : Fin (Polynomial.rootMultiplicity x₀ (FiniteFree.curvePoly α β u v (-c) 1)) → ℝ,
+          StrictMono ζ ∧
+            MvPolynomial.homogeneousComponent
+                (Polynomial.rootMultiplicity x₀ (FiniteFree.curvePoly α β u v (-c) 1)) G =
+              MvPolynomial.C κ *
+                ∏ ℓ, (MvPolynomial.X 0 - MvPolynomial.C (ζ ℓ) * MvPolynomial.X 1) :=
+  FiniteFree.homogeneousComponent_localEq hα hβ hG hr
+
+/-- **Paper Theorem 1.6** (Theorem 7.1), the converse: a point of the chart `t = 1` at which
+the local equation of the finite free curve has neither a constant nor a linear part is a
+repeated root of its own fiber. So the points that `theorem_1_6_ordinary` describes are all the
+real singular points of the curve in that chart. -/
+theorem theorem_1_6_ordinary_converse {n : ℕ} {α β u v : Fin n → ℝ} {y₀ x₀ : ℝ}
+    {G : MvPolynomial (Fin 2) ℝ}
+    (hG : FiniteFree.IsLocalEquation (FiniteFree.curvePoly α β u v) x₀ y₀ G)
+    (h0 : MvPolynomial.homogeneousComponent 0 G = 0)
+    (h1 : MvPolynomial.homogeneousComponent 1 G = 0) :
+    2 ≤ Polynomial.rootMultiplicity x₀ (FiniteFree.curvePoly α β u v y₀ 1) :=
+  FiniteFree.two_le_rootMultiplicity_of_homogeneousComponent hG h0 h1
 
 /-- **Paper Theorem 1.6**: the real singularities of a finite free curve lie in at most one
 fiber — in the chart `t = 1`, two repeated output roots occur at the same parameter. -/

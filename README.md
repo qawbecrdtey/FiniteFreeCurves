@@ -30,23 +30,28 @@ Alongside the Lean code the repository carries two deliverables that are part of
 
 ## Where the paper's main results live
 
-All of these are in namespace `FiniteFree`.
+The Lean declarations are in namespace `FiniteFree`; the last column names the theorem in namespace
+`Comparator` that restates each of them for the Comparator check
+([Checking the proofs with Comparator](#checking-the-proofs-with-comparator)).
 
-| Paper | Statement | Lean declaration | File |
-|---|---|---|---|
-| **Theorem 1.1** | matrix defect, eq. (9) — the pencil exists | `exists_symm_pencil` | [`FiniteFreeCurves/Curve/Defect.lean`](FiniteFreeCurves/Curve/Defect.lean) |
-| **Theorem 1.1** | eq. (9) with a Hermitian pencil — unconditional | `exists_herm_pencil` | [`FiniteFreeCurves/Curve/Defect.lean`](FiniteFreeCurves/Curve/Defect.lean) |
-| **Theorem 1.1** | matrix defect, eq. (10) — the identity | `defect_eq_offDiagEnergy` | [`FiniteFreeCurves/Curve/Defect.lean`](FiniteFreeCurves/Curve/Defect.lean) |
-| **Theorem 1.1** | matrix defect, eq. (34) — the splitting criterion | `defect_eq_zero_iff` | [`FiniteFreeCurves/Curve/Defect.lean`](FiniteFreeCurves/Curve/Defect.lean) |
-| **Theorem 1.2** | split classification, eq. (11) | `splitsIntoLines_curvePoly_iff` | [`FiniteFreeCurves/Curve/Split.lean`](FiniteFreeCurves/Curve/Split.lean) |
-| **Theorem 1.2** | the split locus, eq. (12) | `splitsIntoLines_curvePoly_iff_mem_splitLocus`, `finrank_splitLocus` | [`FiniteFreeCurves/Curve/Split.lean`](FiniteFreeCurves/Curve/Split.lean) |
-| **Corollary 1.3** | unit singular direction, eq. (13) | `sum_sq_jacobian_eq_iff` | [`FiniteFreeCurves/Curve/SingularDirection.lean`](FiniteFreeCurves/Curve/SingularDirection.lean) |
-| **Remark 1.4** | both simplicity hypotheses are needed | *(no declaration — see below)* | — |
-| **Theorem 1.5** | Hermite equality, Stam half | `stam_eq_iff` | [`FiniteFreeCurves/Equality/Stam.lean`](FiniteFreeCurves/Equality/Stam.lean) |
-| **Theorem 1.5** | Hermite equality, entropy-power half | `entropyPower_eq_iff` | [`FiniteFreeCurves/Equality/EntropyPower.lean`](FiniteFreeCurves/Equality/EntropyPower.lean) |
-| **Theorem 1.5** | the two equality cases agree | `invFisher_eq_iff_entropyPower_eq` | [`FiniteFreeCurves/Equality/EntropyPower.lean`](FiniteFreeCurves/Equality/EntropyPower.lean) |
-| **Theorem 1.6** | real singularities are ordinary, and lie in one fiber | `homogeneousComponent_localEq`, `two_le_rootMultiplicity_of_homogeneousComponent`, `eq_of_two_le_rootMultiplicity` | [`FiniteFreeCurves/Geometry/Singularities.lean`](FiniteFreeCurves/Geometry/Singularities.lean) |
-| **Theorem 1.6** | the arrangement `Σ_r`, eq. (16) | `collisionLocus_eq` | [`FiniteFreeCurves/Geometry/Arrangement.lean`](FiniteFreeCurves/Geometry/Arrangement.lean) |
+| Paper | Statement | Lean declaration | File | Comparator theorem |
+|---|---|---|---|---|
+| **Theorem 1.1** | matrix defect, eq. (9) — the pencil exists | `exists_symm_pencil` | [`FiniteFreeCurves/Curve/Defect.lean`](FiniteFreeCurves/Curve/Defect.lean) | `theorem_1_1_eq_9_symmetric` |
+| **Theorem 1.1** | eq. (9) with a Hermitian pencil — unconditional | `exists_herm_pencil` | [`FiniteFreeCurves/Curve/Defect.lean`](FiniteFreeCurves/Curve/Defect.lean) | `theorem_1_1_eq_9_hermitian` |
+| **Theorem 1.1** | matrix defect, eq. (10) — the identity | `defect_eq_offDiagEnergy` | [`FiniteFreeCurves/Curve/Defect.lean`](FiniteFreeCurves/Curve/Defect.lean) | `theorem_1_1_eq_10` |
+| **Theorem 1.1** | matrix defect, eq. (34) — the splitting criterion | `defect_eq_zero_iff` | [`FiniteFreeCurves/Curve/Defect.lean`](FiniteFreeCurves/Curve/Defect.lean) | `theorem_1_1_eq_34` |
+| **Theorem 1.2** | split classification, eq. (11) | `splitsIntoLines_curvePoly_iff` | [`FiniteFreeCurves/Curve/Split.lean`](FiniteFreeCurves/Curve/Split.lean) | `theorem_1_2_eq_11` |
+| **Theorem 1.2** | the split locus, eq. (12) | `splitsIntoLines_curvePoly_iff_mem_splitLocus`, `finrank_splitLocus` | [`FiniteFreeCurves/Curve/Split.lean`](FiniteFreeCurves/Curve/Split.lean) | `theorem_1_2_mem_splitLocus`, `theorem_1_2_eq_12` |
+| **Corollary 1.3** | the bound: `J` is a contraction on centered directions | `sum_sq_jacobian_le` | [`FiniteFreeCurves/Curve/Stam.lean`](FiniteFreeCurves/Curve/Stam.lean) | `corollary_1_3_contraction` |
+| **Corollary 1.3** | the bound is attained at the radial direction, eqs. (47)–(48) | `sum_sq_jacobian_balance` | [`FiniteFreeCurves/Curve/SingularDirection.lean`](FiniteFreeCurves/Curve/SingularDirection.lean) | `corollary_1_3_radial` |
+| **Corollary 1.3** | unit singular direction, eq. (13) | `sum_sq_jacobian_eq_iff` | [`FiniteFreeCurves/Curve/SingularDirection.lean`](FiniteFreeCurves/Curve/SingularDirection.lean) | `corollary_1_3_eq_13` |
+| **Remark 1.4** | both simplicity hypotheses are needed | *(no declaration — see below)* | — | — |
+| **Theorem 1.5** | Hermite equality, Stam half | `stam_eq_iff` | [`FiniteFreeCurves/Equality/Stam.lean`](FiniteFreeCurves/Equality/Stam.lean) | `theorem_1_5_stam` |
+| **Theorem 1.5** | Hermite equality, entropy-power half | `entropyPower_eq_iff` | [`FiniteFreeCurves/Equality/EntropyPower.lean`](FiniteFreeCurves/Equality/EntropyPower.lean) | `theorem_1_5_entropyPower` |
+| **Theorem 1.5** | the two equality cases agree | `invFisher_eq_iff_entropyPower_eq` | [`FiniteFreeCurves/Equality/EntropyPower.lean`](FiniteFreeCurves/Equality/EntropyPower.lean) | `theorem_1_5_agree` |
+| **Theorem 1.6** | real singularities are ordinary, and lie in one fiber | `homogeneousComponent_localEq`, `two_le_rootMultiplicity_of_homogeneousComponent`, `eq_of_two_le_rootMultiplicity` | [`FiniteFreeCurves/Geometry/Singularities.lean`](FiniteFreeCurves/Geometry/Singularities.lean) | `theorem_1_6_ordinary`, `theorem_1_6_ordinary_converse`, `theorem_1_6_one_fiber` |
+| **Theorem 1.6** | the arrangement `Σ_r`, eq. (16) | `collisionLocus_eq` | [`FiniteFreeCurves/Geometry/Arrangement.lean`](FiniteFreeCurves/Geometry/Arrangement.lean) | `theorem_1_6_eq_16` |
+| **Corollary 3.2** | the finite free Stam inequality, by the matrix proof | `stam` | [`FiniteFreeCurves/Curve/Stam.lean`](FiniteFreeCurves/Curve/Stam.lean) | `corollary_3_2` |
 
 > **There is no Theorem 1.4 in the paper.** The number 1.4 is **Remark 1.4**, which observes that
 > both simplicity hypotheses are needed: if `P_β = xⁿ` then the output is `P_α` itself, every
@@ -100,8 +105,9 @@ theorem finrank_splitLocus (hn : 2 ≤ n) (hα : Function.Injective α) (β : Fi
 ```
 
 **Corollary 1.3 (the unit singular direction).** The paper's three assertions are three Lean
-theorems: the operator-norm bound is `sum_sq_jacobian_le` (`Curve/Stam.lean`), it is attained at
-the radial direction by `sum_sq_jacobian_balance`, and the singular value `1` is simple by
+theorems, each checked by Comparator: the operator-norm bound is `sum_sq_jacobian_le`
+(`Curve/Stam.lean`), it is attained at the radial direction by `sum_sq_jacobian_balance`, and the
+singular value `1` is simple by
 
 ```lean
 theorem sum_sq_jacobian_eq_iff (hα : Function.Injective α) (hβ : Function.Injective β)
@@ -109,6 +115,11 @@ theorem sum_sq_jacobian_eq_iff (hα : Function.Injective α) (hβ : Function.Inj
     ∑ i, jacobian α β (u, v) i ^ 2 = ∑ i, u i ^ 2 + ∑ i, v i ^ 2 ↔
       ∃ c : ℝ, (u, v) = c • (Fintype.balance α, Fintype.balance β)
 ```
+
+The three carry no hypothesis on `n`, and the equivalence holds in every degree; but they say
+what the paper says only for `n ≥ 2`, where the radial direction `α° ⊕ β°` is nonzero. For
+`n ≤ 1` the separately centered space is `{0}`: the restricted Jacobian is the zero map, with
+operator norm `0` and no singular value `1`, and all three statements hold trivially.
 
 **Theorem 1.5 (Hermite equality).**
 
@@ -132,7 +143,7 @@ theorem invFisher_eq_iff_entropyPower_eq (hn : 2 ≤ n) (hα : Function.Injectiv
 vector of a translated, positively scaled Hermite polynomial.
 
 **Theorem 1.6 (real singularities of finite free curves).** The paper's three assertions are
-four Lean theorems, in two files. First, every real singularity is an ordinary multiple point
+four Lean theorems, in two files, all four checked by Comparator. First, every real singularity is an ordinary multiple point
 with distinct real tangent lines: at a root `x₀` of multiplicity `r ≥ 2` of the fiber over
 `[-c : 1]`, the local equation has no homogeneous component below degree `r`, and its degree-`r`
 component — the tangent cone — is a nonzero constant times a product of `r` *pairwise distinct
@@ -258,7 +269,10 @@ power.
 `#print axioms` is checked by the same elaborator that produced the proofs, so it is not much of
 an independent witness. [`comparator/`](comparator/) therefore applies
 [Comparator](https://github.com/leanprover/comparator), the Lean FRO's trustworthy judge for Lean
-proofs, to the results above:
+proofs, to the twenty-one theorems of `comparator.json`: Walsh's theorem, Fujie's atom theorem,
+the Hermitian Helton–Vinnikov theorem, and every Lean declaration of the table
+[Where the paper's main results live](#where-the-papers-main-results-live), under the name in its
+last column.
 [`Challenge.lean`](comparator/Challenge.lean) states them and leaves every proof `sorry`,
 importing only Mathlib (as the [Palomar](https://github.com/PalomarRegistry/PalomarPolicy)
 registry requires), with the definitions they mention copied verbatim from
@@ -279,19 +293,30 @@ Comparator is built into Lake since Lean 4.35.0; it needs only
 without `/run/user` the wrapper `comparator/bwrap-compat.sh` (see `comparator/README.md`).
 
 ```bash
-lake comparator              # the 16 headline results, comparator.json
+lake comparator              # the 21 headline results, comparator.json
 lake comparator --paranoid   # and five more checkers, four of them independent kernels
 ```
 
 `comparator.json` permits `propext`, `Quot.sound` and `Classical.choice` only, so its
-success *is* the claim that none of Walsh, Fujie, the Hermitian Helton–Vinnikov theorem,
-Theorem 1.1's pencil (real symmetric as well as Hermitian), identity and splitting criterion,
-Theorem 1.2, Corollary 1.3, Corollary 3.2, Theorem 1.5 or Theorem 1.6 rests on anything else.
+success *is* the claim that none of these twenty-one statements rests on anything else. For
+each headline result they are all the Lean statements the table gives: for Theorem 1.1, the
+pencil (real symmetric as well as Hermitian), the identity and the splitting criterion; for
+Theorem 1.2, the classification, the split locus and its dimension; for Corollary 1.3, the bound,
+its attainment at the radial direction and the simplicity of the singular value `1`; for
+Theorem 1.5, both halves and their agreement; for Theorem 1.6, the ordinary singularities with
+their converse, the single fiber and the arrangement (16). What the library leaves out of a
+result is recorded in the `alignment` of [`formalization.yaml`](formalization.yaml) — for
+Theorem 1.6, that the subspaces of (16) are the components of `Σ_r`. Every other declaration
+this README names — `FunctionField.isPicZeroDivisible`,
+`defect_nonneg`, `jacobian_balance`, the modules of `Contraction/`, `Tangent/` and `Outlook/`,
+and so on — is a result of the wider Lean development: `lake check` below replays it through the
+kernel and lists its axioms, but no challenge states it, so nothing but a reader checks that its
+statement says what it is described as saying.
 Until G7 of `records/20260922_013530` the real symmetric form of eq. (9) had a configuration of
 its own, `config-assumption.json`, permitting `sorryAx` as well, which pinned down how far the
 assumption reached; G6 of that record proved the assumption and G7 deleted the configuration.
 
-`lake check` covers the whole package instead of sixteen theorems, with no challenge to compare
+`lake check` covers the whole package instead of twenty-one theorems, with no challenge to compare
 against: it builds the five libraries, exports them with everything they use, replays the export
 through the kernel and lists the axioms it meets — `propext`, `Quot.sound` and
 `Classical.choice`, nothing else (about twenty minutes; the `/run/user` wrapper of
@@ -375,7 +400,7 @@ Walsh.lean,            Walsh/              Walsh's theorem: ⊞ₙ preserves rea
 Fujie.lean,            Fujie/              Fujie's atom theorem (proved)
 HeltonVinnikov.lean,   HeltonVinnikov/     the Helton–Vinnikov theorem, 19 modules
 comparator/                                the Comparator challenge/solution check
-comparator.json                            the Comparator config (16 headline results)
+comparator.json                            the Comparator config (21 headline results)
 papers/                                    the book
 records/                                   session records
 tools/                                     the checker of formalization.yaml; the Comparator mismatch lister
@@ -396,7 +421,7 @@ The main library follows the paper's sections, one paper concept per file:
 | `Geometry/` | §7 | ch. 16 | local equations, ordinary singularities, the arrangement, the real covering |
 | `Outlook/` | §8, App. A–B | ch. 17 | the stability conjecture, the Hermite coupling spectrum, local convergence |
 
-The definitions the headline statements mention (28, from `RealRooted` to `collisionLocus`) are made
+The definitions the headline statements mention (29, from `RealRooted` to `collisionLocus`) are made
 together in `FiniteFreeCurves/Vocabulary.lean`, which the Comparator challenge copies verbatim, and
 developed in the directories above.
 
